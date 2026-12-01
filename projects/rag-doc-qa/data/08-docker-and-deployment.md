@@ -1,0 +1,3 @@
+# Docker and Deployment
+
+Docker packages an application and its dependencies into a portable container image. A Dockerfile starts from a Python base image, copies requirements, installs them, copies the source, and defines the command that starts the server. Containers make deployments reproducible across a laptop, a CI runner, and a cloud platform such as Azure. Health checks, resource limits, and multi-stage builds keep images small and reliable. CI/CD pipelines run tests on every push and build the image only when tests pass.
