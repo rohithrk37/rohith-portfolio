@@ -235,6 +235,11 @@
       src.textContent = "[" + (i + 1) + "] " + r.doc.id + " — " + r.doc.title;
       var body = document.createElement("div"); body.textContent = r.doc.text;
       var sc = document.createElement("div"); sc.className = "score"; sc.textContent = "similarity " + r.score.toFixed(3);
+      var track = document.createElement("span"); track.className = "rag-score-track";
+      var fill = document.createElement("span"); fill.className = "rag-score-fill";
+      var topScore = top[0] ? top[0].score : 0;
+      fill.style.width = (topScore > 0 ? Math.max(3, Math.round(r.score / topScore * 100)) : 0) + "%";
+      track.appendChild(fill); sc.appendChild(track);
       li.appendChild(src); li.appendChild(body); li.appendChild(sc);
       ragChunks.appendChild(li);
     });
@@ -365,8 +370,22 @@
     return { sql: "SELECT * FROM " + table2 + " LIMIT 20", expl: "Could not parse precisely; showing first 20 rows of " + table2 + ".", cols: ["note"], rows: [["Try: 'Top 5 customers by spend', 'Total revenue', 'Revenue by category', or 'Orders by city'."]] };
   }
   function renderCopilotTable(cols, rows) {
+    /* Money columns (total_spent / revenue) get a proportional bar — real
+       values only, scaled to the largest value in the returned rows. */
+    var moneyIdx = -1, maxVal = 0;
+    cols.forEach(function (c, i) { if (/total_spent|revenue/.test(c)) moneyIdx = i; });
+    if (moneyIdx >= 0) rows.forEach(function (r) { var v = parseFloat(String(r[moneyIdx]).replace(/[^0-9.]/g, "")); if (!isNaN(v) && v > maxVal) maxVal = v; });
     var html = '<table><thead><tr>' + cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>";
-    rows.forEach(function (r) { html += "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; });
+    rows.forEach(function (r) {
+      html += "<tr>" + r.map(function (c, i) {
+        if (i === moneyIdx && maxVal > 0) {
+          var v = parseFloat(String(c).replace(/[^0-9.]/g, ""));
+          var pct = Math.max(4, Math.round(v / maxVal * 100));
+          return '<td><span class="copilot-bar-cell"><span>' + c + '</span><span class="copilot-bar-track"><span class="copilot-bar-fill" style="width:' + pct + '%"></span></span></span></td>';
+        }
+        return "<td>" + c + "</td>";
+      }).join("") + "</tr>";
+    });
     return html + "</tbody></table>";
   }
   var copilotForm = $("#copilotForm"), copilotQuery = $("#copilotQuery");
@@ -399,6 +418,7 @@
     var prob = 1 / (1 + Math.exp(-(score - RISK_THRESHOLD) / 0.15));
     var high = score > RISK_THRESHOLD;
     var fill = $("#riskGaugeFill"); if (fill) fill.style.width = Math.round(prob * 100) + "%";
+    var arc = $("#riskDialArc"); if (arc) arc.style.strokeDashoffset = (251.33 * (1 - prob)).toFixed(1);
     var pEl = $("#riskProb"); if (pEl) pEl.textContent = Math.round(prob * 100) + "%";
     var lEl = $("#riskLabel"); if (lEl) { lEl.textContent = high ? "High risk" : "Low risk"; lEl.className = "risk-label " + (high ? "high" : "low"); }
     var dEl = $("#riskScoreDetail"); if (dEl) dEl.textContent = "latent score " + score.toFixed(3) + " (threshold " + RISK_THRESHOLD + ") · sector " + (riskSector ? riskSector.value : "2") + " is a model input; the label rule does not use it";
@@ -515,15 +535,17 @@
     [["faithfulness", "Faithfulness", EVAL.summary.faithfulness, "1.00"], ["relevance", "Relevance", EVAL.summary.relevance, "0.59"], ["citation", "Citation coverage", EVAL.summary.citation, "1.00"], ["grounded", "Grounded share", EVAL.summary.grounded, "1.00"]].forEach(function (m) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "eval-bar-row";
-      b.innerHTML = '<span class="eval-bar-name">' + m[1] + '</span><span class="eval-bar-track"><span class="eval-bar-fill' + (m[2] < 0.8 ? " warn" : "") + '" style="width:' + Math.round(m[2] * 100) + '%"></span></span><span class="eval-bar-val">' + m[3] + "</span>";
+      b.innerHTML = '<span class="eval-bar-name">' + m[1] + '</span><span class="eval-bar-track"><span class="eval-bar-fill' + (m[2] < 0.8 ? " warn" : "") + '" style="width:0%"></span></span><span class="eval-bar-val">' + m[3] + "</span>";
       b.addEventListener("click", function () { evalExplain.textContent = EVAL.explain[m[0]]; });
       evalBars.appendChild(b);
+      (function (btn, target) { requestAnimationFrame(function () { setTimeout(function () { var f = btn.querySelector(".eval-bar-fill"); if (f) f.style.width = target + "%"; }, 60); }); })(b, Math.round(m[2] * 100));
     });
     var lat = document.createElement("button");
     lat.type = "button"; lat.className = "eval-bar-row";
-    lat.innerHTML = '<span class="eval-bar-name">Avg latency</span><span class="eval-bar-track"><span class="eval-bar-fill" style="width:25%"></span></span><span class="eval-bar-val">1.23 ms</span>';
+    lat.innerHTML = '<span class="eval-bar-name">Avg latency</span><span class="eval-bar-track"><span class="eval-bar-fill" style="width:0%"></span></span><span class="eval-bar-val">1.23 ms</span>';
     lat.addEventListener("click", function () { evalExplain.textContent = EVAL.explain.latency; });
     evalBars.appendChild(lat);
+    requestAnimationFrame(function () { setTimeout(function () { var f = lat.querySelector(".eval-bar-fill"); if (f) f.style.width = "25%"; }, 60); });
   }
   var evalTbody = $("#evalTable tbody");
   if (evalTbody) {
