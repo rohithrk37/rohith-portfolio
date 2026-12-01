@@ -1,0 +1,3 @@
+# PyTorch for Deep Learning
+
+PyTorch is a deep learning framework built around dynamic computation graphs and tensors. A typical training loop loads batches with a DataLoader, computes a loss, backpropagates gradients, and updates weights with an optimiser such as Adam. PyTorch is widely used for neural networks, including the transformer models behind modern embeddings and language models. For tabular risk scoring, gradient-boosted trees or logistic regression in scikit-learn are often simpler and more interpretable, which is why this portfolio uses scikit-learn for the risk predictor and reserves PyTorch-style modelling for deep learning work.
