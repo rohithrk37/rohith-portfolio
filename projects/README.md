@@ -7,8 +7,8 @@ for each project listed below. Total: 23 pytest tests passing, 0 failing.
 | # | Project | What it does | Stack | Verified result |
 |---|---------|--------------|-------|-----------------|
 | 1 | [rag-doc-qa](rag-doc-qa/) | Document Q&A with RAG: grounded, cited answers over 12 docs | FastAPI, scikit-learn TF-IDF | 5 tests passing |
-| 2 | [data-copilot](data-copilot/) | Natural language → SQL, safely executed on a seeded SQLite DB | FastAPI, SQLite | 5 tests passing; top customer Noah Brown $11,512.40 |
-| 3 | [risk-predictor](risk-predictor/) | Portfolio risk prediction, pipeline vs baseline, `/predict` API | scikit-learn, pandas, joblib, FastAPI | 3 tests passing; accuracy 0.7817 / F1 0.5911 vs 0.70 baseline |
+| 2 | [data-copilot](data-copilot/) | Natural language → SQL, safely executed on a seeded SQLite DB | FastAPI, SQLite | 5 tests passing; top customer Samuel Ortiz $6,696.36 |
+| 3 | [risk-predictor](risk-predictor/) | Portfolio risk prediction, pipeline vs baseline, `/predict` API | scikit-learn, pandas, joblib, FastAPI | 3 tests passing; accuracy 0.795 / F1 0.5941 vs 0.70 baseline |
 | 4 | [auto-email-agent](auto-email-agent/) | Intent classification, tone-controlled drafts, PII redaction | FastAPI, Python | 5 tests passing |
 | 5 | [llm-eval-harness](llm-eval-harness/) | Evaluate RAG answers: faithfulness, relevance, citations, latency | Python (no API key needed) | 5 tests passing; faithfulness 1.0, citation coverage 1.0 |
 
