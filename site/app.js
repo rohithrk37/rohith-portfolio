@@ -255,7 +255,7 @@
   /* ---------- Ask about Rohith — portfolio-only answers ---------- */
   var FACTS = [
     { k: ["rohith", "who", "about you", "yourself"], a: "Rohith RK is a developer building AI products in Python — retrieval systems, LLM agents and ML services that actually run. This portfolio is built around working code: every project has runnable code, tests and a Dockerfile." },
-    { k: ["data copilot", "copilot", "nl-to-sql", "nl to sql", "sql", "top customer", "noah"], a: "Data Copilot turns plain-English questions into executable SQL, with a read-only SQLite executor over 60 customers, 30 products and 200 seeded orders. The top customer by spend is Noah Brown at $11,512.40. See https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/data-copilot — 5 pytest tests passing." },
+    { k: ["data copilot", "copilot", "nl-to-sql", "nl to sql", "sql", "top customer", "samuel"], a: "Data Copilot turns plain-English questions into executable SQL, with a read-only SQLite executor over 60 customers, 30 products and 200 seeded orders. The top customer by spend is Samuel Ortiz at $6,696.36. See https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/data-copilot — 5 pytest tests passing." },
     { k: ["rag", "retrieval", "document", "doc q"], a: "RAG Doc Q&A is a FastAPI service with TF-IDF retrieval over 12 sample docs, returning grounded, cited answers. See https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/rag-doc-qa — 5 pytest tests passing. Try the mini-RAG demo in the Live demos section." },
     { k: ["risk", "predictor", "accuracy", "f1"], a: "The Risk Predictor is a scikit-learn model served by FastAPI /predict. On the current metrics file (3,000 rows) Logistic Regression scored accuracy 0.795 and F1 0.5941, and the best model (Random Forest) 0.7967 / 0.6039, beating the 0.70 majority-class baseline. See https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/risk-predictor — 3 pytest tests passing." },
     { k: ["email", "auto email", "draft", "pii", "redact"], a: "The Auto Email Agent classifies intent (outreach, follow-up, reminder, thank-you), drafts with formal, friendly or concise tone, and redacts PII. See https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/auto-email-agent — 5 pytest tests passing." },
@@ -322,16 +322,16 @@
      Seeded data below is the real output of the seeded SQLite database
      (seed 42): 60 customers, 30 products, 200 orders. */
   var COPILOT = {
-    totalRevenue: 153240.35, totalOrders: 200, totalCustomers: 60,
-    topCustomers: [["Noah Brown", 11512.40], ["Ivy Ali", 9280.84], ["Ravi Nguyen", 7377.90], ["Noah Chen", 6301.27], ["Ruby Reddy", 5914.30], ["Luna Patel", 5135.76], ["Maya Garcia", 4817.54], ["Luna Brown", 4669.73], ["Maya Singh", 4624.08], ["Ava Lopez", 4563.62]],
-    topProducts: [["Product 04", 38, 15286.64], ["Product 09", 32, 7267.84], ["Product 16", 30, 4198.20], ["Product 02", 30, 10198.20], ["Product 06", 29, 7910.33], ["Product 11", 28, 13574.40], ["Product 08", 26, 6153.68], ["Product 30", 25, 8302.50], ["Product 05", 25, 3295.75], ["Product 18", 24, 2060.16]],
-    byCategory: [["Electronics", 255, 64566.83], ["Books", 160, 41020.23], ["Home", 124, 24346.41], ["Sports", 80, 23306.88]],
-    byCity: [["Houston", 54], ["Dallas", 51], ["Austin", 32], ["Miami", 26], ["Denver", 21], ["Seattle", 16]],
-    bySegment: [["Enterprise", 23], ["Consumer", 20], ["SMB", 17]],
-    austinCustomers: [["Ivy Reddy", "user10@example.com", "Austin"], ["Noah Chen", "user13@example.com", "Austin"], ["Ivy Ali", "user15@example.com", "Austin"], ["Owen Smith", "user16@example.com", "Austin"], ["Ravi Garcia", "user31@example.com", "Austin"]],
-    sampleCustomers: [["Noah Patel", "user1@example.com", "Miami", "Enterprise"], ["Owen Nguyen", "user2@example.com", "Dallas", "Consumer"], ["Noah Brown", "user3@example.com", "Miami", "Consumer"]],
-    sampleProducts: [["Product 01", "Books", 433.27], ["Product 02", "Electronics", 339.94], ["Product 03", "Electronics", 39.69]],
-    sampleOrders: [[1, 37, 17, 3, "2026-05-07", "completed"], [2, 16, 9, 4, "2026-03-22", "completed"], [3, 30, 11, 1, "2026-01-15", "cancelled"]]
+    totalRevenue: 153057.67, totalOrders: 200, totalCustomers: 60,
+    topCustomers: [["Samuel Ortiz", 6696.36], ["Riya Chatterjee", 6163.47], ["Jonas Keller", 6000.06], ["Aisha Bello", 5665.60], ["Leila Haddad", 5608.20], ["Isabella Rossi", 5383.54], ["Mateo Silva", 5260.34], ["Henry Lawson", 5105.90], ["Alexander Brooks", 4784.82], ["David Osei", 4658.01]],
+    topProducts: [["Product 02", 44, 3734.72], ["Product 04", 38, 11531.86], ["Product 09", 32, 1662.72], ["Product 30", 29, 1630.09], ["Product 14", 28, 13510.84], ["Product 11", 28, 2041.20], ["Product 16", 26, 12937.86], ["Product 08", 26, 11445.46], ["Product 06", 26, 11454.56], ["Product 18", 25, 1732.00]],
+    byCategory: [["Books", 162, 53381.20], ["Home", 227, 42942.08], ["Electronics", 143, 28425.51], ["Sports", 87, 28308.88]],
+    byCity: [["Miami", 43], ["Houston", 36], ["Dallas", 32], ["Seattle", 31], ["Denver", 31], ["Austin", 27]],
+    bySegment: [["Consumer", 23], ["Enterprise", 18], ["SMB", 19]],
+    austinCustomers: [["Meera Joshi", "user4@example.com", "Austin"], ["Samuel Ortiz", "user15@example.com", "Austin"], ["Charlotte Davies", "user41@example.com", "Austin"], ["Kavya Nair", "user42@example.com", "Austin"], ["Arjun Nair", "user51@example.com", "Austin"]],
+    sampleCustomers: [["Dev Malhotra", "user1@example.com", "Miami", "Consumer"], ["Chloe Moreau", "user2@example.com", "Houston", "Consumer"], ["Nia Thompson", "user3@example.com", "Dallas", "Consumer"]],
+    sampleProducts: [["Product 01", "Sports", 422.41], ["Product 02", "Home", 84.88], ["Product 03", "Home", 274.29]],
+    sampleOrders: [[1, 43, 14, 3, "2026-07-14", "shipped"], [2, 56, 24, 1, "2026-11-21", "completed"], [3, 4, 13, 3, "2026-02-08", "completed"]]
   };
   function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function copilotTranslate(question) {
