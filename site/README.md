@@ -25,7 +25,7 @@ or degrees are claimed. Everything on the page comes from the working
 showcase projects in `../projects/` and their verified results:
 
 - **Projects:** RAG Doc Q&A (5 tests), Data Copilot (5 tests), Risk Predictor
-  (Logistic Regression accuracy 0.7817 / F1 0.5911 vs 0.70 baseline, 3 tests),
+  (Logistic Regression accuracy 0.795 / F1 0.5941, best Random Forest 0.7967 / 0.6039, vs 0.70 baseline, 3 tests — see projects/risk-predictor/metrics.json),
   Auto Email Agent (5 tests), LLM Eval Harness (faithfulness 1.0, citation
   coverage 1.0, 5 tests) — 23 tests passing, 0 failing — plus
   [basic-starter](https://github.com/rohithrk37/basic-starter), Rohith's
