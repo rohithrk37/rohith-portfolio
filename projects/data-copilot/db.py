@@ -27,11 +27,30 @@ def seed(db_path: Path = DB_PATH, n_orders: int = 200, seed: int = 42) -> Path:
     """)
     cities = ["Austin", "Dallas", "Houston", "Seattle", "Denver", "Miami"]
     segments = ["SMB", "Enterprise", "Consumer"]
-    first = ["Ava", "Liam", "Maya", "Noah", "Zoe", "Ethan", "Ivy", "Owen",
-             "Luna", "Caleb", "Nora", "Eli", "Ruby", "Jonah", "Sana", "Ravi"]
-    last = ["Patel", "Garcia", "Kim", "Nguyen", "Smith", "Reddy", "Chen",
-            "Khan", "Lopez", "Singh", "Brown", "Ali"]
-    customers = [(i, f"{rng.choice(first)} {rng.choice(last)}",
+    # Curated customer names: exactly 60 distinct, professional full names.
+    # Each first name is used once, no last name is used more than twice,
+    # no alliteration, no repeated or odd combos. Shuffled with the seeded rng
+    # so the assignment is deterministic for seed=42.
+    names = [
+        "Aarav Mehta", "Ananya Sharma", "Ethan Carter", "Olivia Bennett",
+        "Liam Foster", "Sophia Kapoor", "Arjun Nair", "Priya Desai",
+        "Daniel Okafor", "Isabella Rossi", "Kabir Anand", "Meera Joshi",
+        "James Whitaker", "Charlotte Davies", "Rohan Iyer", "Zara Ahmed",
+        "Benjamin Cole", "Amelia Hughes", "Vikram Rao", "Elena Petrova",
+        "Henry Lawson", "Grace Nakamura", "Aditya Verma", "Chloe Moreau",
+        "Lucas Meyer", "Hannah Berg", "Nikhil Bose", "Leila Haddad",
+        "Gabriel Santos", "Naomi Fletcher", "Samuel Ortiz", "Tara Whitfield",
+        "Omar Farouk", "Ingrid Larsen", "Felix Wagner", "Aisha Bello",
+        "Marcus Doyle", "Sofia Lindqvist", "Dev Malhotra", "Clara Novak",
+        "Yuki Tanaka", "Nathan Pierce", "Divya Menon", "Oliver Grant",
+        "Fatima Hassan", "Sebastian Reed", "Kavya Nair", "Thomas Becker",
+        "Ines Duarte", "Karan Bhatt", "Emily Walsh", "Jonas Keller",
+        "Riya Chatterjee", "Alexander Brooks", "Nia Thompson", "Harish Pillai",
+        "Julia Romano", "David Osei", "Sara Lindberg", "Mateo Silva",
+    ]
+    assert len(names) == 60 and len(set(names)) == 60
+    rng.shuffle(names)
+    customers = [(i, names[i - 1],
                   f"user{i}@example.com", rng.choice(cities), rng.choice(segments))
                  for i in range(1, 61)]
     con.executemany("INSERT INTO customers VALUES (?,?,?,?,?)", customers)
