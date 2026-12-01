@@ -3,8 +3,8 @@
 Ask a business question in plain English; get back the SQL, a plain-English
 explanation of what it does, and the real query results from a SQLite store.
 
-**Verified result:** 5 pytest tests passing. Top customer by spend is Noah
-Brown at $11,512.40 (seeded data, verified against SQLite). Python + FastAPI;
+**Verified result:** 5 pytest tests passing. Top customer by spend is Samuel
+Ortiz at $6,696.36 (seeded data, verified against SQLite). Python + FastAPI;
 safe, production-minded execution (read-only, allowlisted).
 
 ## How it works
