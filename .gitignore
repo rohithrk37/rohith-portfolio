@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+projects/data-copilot/data.db
+projects/risk-predictor/data/
+projects/risk-predictor/model.joblib
