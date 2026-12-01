@@ -85,11 +85,11 @@ GROUP BY c.name ORDER BY total_spent DESC LIMIT 5;</code></pre>
       <table class="console-table">
         <thead><tr><th>Customer</th><th>Total spent</th><th></th></tr></thead>
         <tbody>
-          <tr><td>Noah Brown</td><td>$11,512.40</td><td><span class="bar" style="--w:100%"></span></td></tr>
-          <tr><td>Ivy Ali</td><td>$9,280.84</td><td><span class="bar" style="--w:81%"></span></td></tr>
-          <tr><td>Ravi Nguyen</td><td>$7,377.90</td><td><span class="bar" style="--w:64%"></span></td></tr>
-          <tr><td>Noah Chen</td><td>$6,301.27</td><td><span class="bar" style="--w:55%"></span></td></tr>
-          <tr><td>Ruby Reddy</td><td>$5,914.30</td><td><span class="bar" style="--w:51%"></span></td></tr>
+          <tr><td>Samuel Ortiz</td><td>$6,696.36</td><td><span class="bar" style="--w:100%"></span></td></tr>
+          <tr><td>Riya Chatterjee</td><td>$6,163.47</td><td><span class="bar" style="--w:92%"></span></td></tr>
+          <tr><td>Jonas Keller</td><td>$6,000.06</td><td><span class="bar" style="--w:90%"></span></td></tr>
+          <tr><td>Aisha Bello</td><td>$5,665.60</td><td><span class="bar" style="--w:85%"></span></td></tr>
+          <tr><td>Leila Haddad</td><td>$5,608.20</td><td><span class="bar" style="--w:84%"></span></td></tr>
         </tbody>
       </table>
       <p class="console-foot">Example from the Data Copilot project in this repo — <a href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/data-copilot">open the project →</a> · <button class="sample-q" type="button" data-demo-tab="copilot">Try it live ↓</button></p>
@@ -163,7 +163,7 @@ GROUP BY c.name ORDER BY total_spent DESC LIMIT 5;</code></pre>
       <button class="btn btn-ghost btn-small detail-toggle" type="button" aria-expanded="false">Details +</button>
       <div class="work-detail" hidden>
         <p><strong>How it works:</strong> a rule-based, schema-aware translator turns plain English into SQL; a guarded executor runs SELECT-only queries against a seeded SQLite database (60 customers, 30 products, 200 orders), blocking writes and forcing a LIMIT.</p>
-        <p><strong>Tests:</strong> 5 pytest tests passing · <strong>Verified:</strong> total revenue $153,240.35 · top customer Noah Brown $11,512.40</p>
+        <p><strong>Tests:</strong> 5 pytest tests passing · <strong>Verified:</strong> total revenue $153,057.67 · top customer Samuel Ortiz $6,696.36</p>
         <pre class="console-sql"><code>translate("Top 5 customers by spend")
 → SELECT c.name, SUM(p.price * o.quantity) ...
   GROUP BY c.name ORDER BY total_spent DESC LIMIT 5</code></pre>
