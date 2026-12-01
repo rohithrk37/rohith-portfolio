@@ -1,0 +1,3 @@
+# Model Monitoring
+
+Model monitoring tracks a deployed model after release. Key signals are request volume, latency, error rate, and prediction drift, meaning the distribution of inputs or outputs has shifted from training data. A FastAPI service at 99.5 percent uptime still needs alerting on the remaining failure modes, such as slow responses under load. Logging predictions with timestamps makes it possible to audit decisions and retrain on fresh labelled data when performance degrades.
