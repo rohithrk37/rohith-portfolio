@@ -1,0 +1,3 @@
+# Evaluating RAG Systems
+
+Evaluating a RAG system means checking both retrieval and generation. Retrieval is measured with recall at k and mean reciprocal rank: did the right passage appear in the top-k results? Generation is measured with faithfulness, whether every claim is supported by a cited passage, and answer relevance, whether the answer actually addresses the question. Latency and cost matter too, since larger top-k values improve recall but slow generation. A good evaluation harness runs a fixed question set, records per-question scores, and writes a JSON report so regressions are visible over time.
