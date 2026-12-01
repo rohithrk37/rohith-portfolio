@@ -1,0 +1,62 @@
+{
+  "summary": {
+    "n_cases": 5,
+    "avg_faithfulness": 1.0,
+    "avg_relevance": 0.59,
+    "avg_citation_coverage": 1.0,
+    "avg_latency_ms": 1.23,
+    "grounded_share": 1.0
+  },
+  "results": [
+    {
+      "id": "rag-01",
+      "question": "What is retrieval-augmented generation?",
+      "answer": "Retrieval-Augmented Generation combines a retriever with a large language model. Evaluating a RAG system means checking both retrieval and generation. Retrieval is measured with recall at k and mean reciprocal rank: did the right passage appear in the top-k results?",
+      "faithfulness": 1.0,
+      "relevance": 0.75,
+      "citation_coverage": 1.0,
+      "latency_ms": 1.48,
+      "grounded": true
+    },
+    {
+      "id": "rag-02",
+      "question": "How does chunking work in RAG?",
+      "answer": "A typical RAG pipeline has four stages: chunking documents into passages, embedding or indexing those chunks, retrieving the top-k chunks for a query, and synthesising a cited answer. Chunking splits long documents into retrievable passages. Fixed-size chunking is simple but can split sentences mid-thought.",
+      "faithfulness": 1.0,
+      "relevance": 0.4,
+      "citation_coverage": 1.0,
+      "latency_ms": 1.25,
+      "grounded": true
+    },
+    {
+      "id": "rag-03",
+      "question": "What is FastAPI used for in ML services?",
+      "answer": "FastAPI is a modern Python web framework for building APIs, including machine learning services. Azure provides managed services for deploying ML systems: container apps for APIs, managed databases, and monitoring through Application Insights. PyTorch is widely used for neural networks, including the transformer models behind modern embeddings and language models.",
+      "faithfulness": 1.0,
+      "relevance": 0.8,
+      "citation_coverage": 1.0,
+      "latency_ms": 1.23,
+      "grounded": true
+    },
+    {
+      "id": "rag-04",
+      "question": "How do you evaluate a RAG system?",
+      "answer": "Evaluating a RAG system means checking both retrieval and generation. A good RAG prompt includes the retrieved passages as context, an instruction to answer only from that context, and a request to cite sources. A typical RAG pipeline has four stages: chunking documents into passages, embedding or indexing those chunks, retrieving the top-k chunks for a query, and synthesising a cited answer.",
+      "faithfulness": 1.0,
+      "relevance": 0.4,
+      "citation_coverage": 1.0,
+      "latency_ms": 1.13,
+      "grounded": true
+    },
+    {
+      "id": "rag-05",
+      "question": "What is Docker used for in deployment?",
+      "answer": "PyTorch is widely used for neural networks, including the transformer models behind modern embeddings and language models. For tabular risk scoring, gradient-boosted trees or logistic regression in scikit-learn are often simpler and more interpretable, which is why this portfolio uses scikit-learn for the risk predictor and reserves PyTorch-style modelling for deep learning work. Docker packages an application and its dependencies into a portable container image.",
+      "faithfulness": 1.0,
+      "relevance": 0.6,
+      "citation_coverage": 1.0,
+      "latency_ms": 1.08,
+      "grounded": true
+    }
+  ]
+}
