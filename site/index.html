@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohith RK — AI engineer · building LLM products in Python</title>
+<meta name="description" content="Rohith RK — AI engineer building LLM products in Python. I build LLM agents, RAG pipelines and NL-to-SQL tools. Every project runs, with tests.">
+<meta property="og:title" content="Rohith RK — AI engineer · building LLM products in Python">
+<meta property="og:description" content="Python agents with retrieval, vector databases and evaluation pipelines, shipped as working products. Explore the live demos — every project runs, with tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+/* Apply saved theme before first paint; default dark. */
+(function(){try{var t=localStorage.getItem("rohith-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="nav" id="top">
+  <a class="brand" href="#top">Rohith RK<span class="dot">.</span></a>
+  <nav aria-label="Primary">
+    <a href="#expertise">Expertise</a>
+    <a href="#projects">Projects</a>
+    <a href="#demos">Live demos</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="icon-link" href="https://github.com/rohithrk37" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark / light mode" title="Toggle dark / light mode">☾</button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse"></span> AI engineer · building LLM products in Python</p>
+      <h1>I build LLM agents, RAG pipelines and NL-to-SQL tools<span class="accent">.</span></h1>
+      <p class="roles" aria-label="Roles">AI <i>•</i> GenAI <i>•</i> ML <i>•</i> Full-Stack AI</p>
+      <p class="lede">Python agents with retrieval, vector databases and evaluation pipelines, shipped as working products. Explore the live demos below — every project runs, with tests.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#projects">View projects ↓</a>
+        <a class="btn btn-ghost" href="#contact">Contact →</a>
+      </div>
+      <dl class="metrics" id="metrics">
+        <div class="metric"><dt>Showcase projects</dt><dd><span class="count" data-target="5" data-suffix="">0</span></dd><dd class="metric-sub">RAG · NL-to-SQL · ML · Agents · Eval</dd></div>
+        <div class="metric"><dt>Tests passing</dt><dd><span class="count" data-target="23" data-suffix="">0</span></dd><dd class="metric-sub">pytest across all 5 projects</dd></div>
+        <div class="metric"><dt>Tests failing</dt><dd><span class="count" data-target="0" data-suffix="">0</span></dd><dd class="metric-sub">23 passed, 0 failed</dd></div>
+        <div class="metric"><dt>FastAPI services</dt><dd><span class="count" data-target="5" data-suffix="">0</span></dd><dd class="metric-sub">One per project, plus Dockerfiles</dd></div>
+        <div class="metric"><dt>Eval faithfulness</dt><dd><span class="count" data-target="1.0" data-suffix="">0</span></dd><dd class="metric-sub">LLM Eval Harness on the RAG retriever</dd></div>
+      </dl>
+      <p class="metrics-note">Every number above is measured from the working projects in this repo — see <a href="#demos">live demos</a>.</p>
+    </div>
+
+    <!-- Data Copilot preview — from OUR data-copilot project -->
+    <aside class="console-card" aria-label="Data Copilot preview">
+      <div class="console-head">
+        <span class="console-dot"></span><span class="console-dot"></span><span class="console-dot"></span>
+        <span class="console-title">Data Copilot</span>
+        <span class="console-warehouse">db: seeded SQLite · 60 customers · 200 orders</span>
+      </div>
+      <p class="console-q">&ldquo;Top 5 customers by spend&rdquo;</p>
+      <pre class="console-sql"><code>SELECT c.name, SUM(p.price * o.quantity) AS total_spent
+FROM orders o
+JOIN customers c ON c.id = o.customer_id
+JOIN products p ON p.id = o.product_id
+GROUP BY c.name ORDER BY total_spent DESC LIMIT 5;</code></pre>
+      <p class="console-status">✓ Checked against schema · read-only · 5 rows · seeded SQLite</p>
+      <table class="console-table">
+        <thead><tr><th>Customer</th><th>Total spent</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Noah Brown</td><td>$11,512.40</td><td><span class="bar" style="--w:100%"></span></td></tr>
+          <tr><td>Ivy Ali</td><td>$9,280.84</td><td><span class="bar" style="--w:81%"></span></td></tr>
+          <tr><td>Ravi Nguyen</td><td>$7,377.90</td><td><span class="bar" style="--w:64%"></span></td></tr>
+          <tr><td>Noah Chen</td><td>$6,301.27</td><td><span class="bar" style="--w:55%"></span></td></tr>
+          <tr><td>Ruby Reddy</td><td>$5,914.30</td><td><span class="bar" style="--w:51%"></span></td></tr>
+        </tbody>
+      </table>
+      <p class="console-foot">Example from the Data Copilot project in this repo — <a href="../projects/data-copilot/">open the project →</a></p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ EXPERTISE ============ -->
+<section class="section reveal" id="expertise">
+  <p class="section-num">01 — Expertise</p>
+  <h2>Agents, retrieval, and products that run.</h2>
+  <p class="section-intro">Three areas I work across, from the model layer to deployment — grounded in the five showcase projects below. Click a card — or a skill below — to see the projects it touches.</p>
+  <div class="cards">
+    <article class="card expertise-card" data-area="genai" tabindex="0" role="button" aria-pressed="false">
+      <span class="card-num">01</span>
+      <h3>GenAI and LLMs</h3>
+      <p>RAG, retrieval, embeddings, prompt engineering and evaluation — the tools used in the RAG Doc Q&amp;A, Data Copilot and LLM Eval Harness projects.</p>
+      <ul class="tags"><li>RAG</li><li>Retrieval</li><li>Embeddings</li><li>Prompt engineering</li><li>Evaluation</li><li>OpenAI API</li><li>LangChain concepts</li><li>TF-IDF / vector search</li><li>Hugging Face concepts</li><li>Streamlit concepts</li></ul>
+    </article>
+    <article class="card expertise-card" data-area="ml" tabindex="0" role="button" aria-pressed="false">
+      <span class="card-num">02</span>
+      <h3>ML and data</h3>
+      <p>Model training and evaluation with scikit-learn, plus data wrangling with Pandas, NumPy, SQL and ETL — as used in the Risk Predictor and Data Copilot projects.</p>
+      <ul class="tags"><li>scikit-learn</li><li>PyTorch concepts</li><li>Pandas</li><li>NumPy</li><li>SQL</li><li>ETL</li><li>Model evaluation</li></ul>
+    </article>
+    <article class="card expertise-card" data-area="apis" tabindex="0" role="button" aria-pressed="false">
+      <span class="card-num">03</span>
+      <h3>APIs, Cloud and DevOps</h3>
+      <p>FastAPI services, REST design, Docker and GitHub Actions CI — every project ships as a runnable service with tests and a Dockerfile.</p>
+      <ul class="tags"><li>FastAPI</li><li>REST</li><li>Docker</li><li>GitHub Actions</li><li>CI</li><li>Python</li><li>PostgreSQL / SQLite</li></ul>
+    </article>
+  </div>
+
+  <!-- Skill constellation / filter -->
+  <div class="constellation" id="constellation">
+    <h3>Skill constellation <span class="hint">— click a skill to light up everything it connects to</span></h3>
+    <div class="skill-cloud" id="skillCloud" role="group" aria-label="Filter by skill"></div>
+    <p class="constellation-result" id="constellationResult" aria-live="polite">Showing everything. Pick a skill to filter the projects below.</p>
+    <button class="btn btn-ghost btn-small" id="clearFilter" type="button" hidden>Clear filter ✕</button>
+  </div>
+</section>
+
+<!-- ============ PROJECTS + LIVE DEMOS ============ -->
+<section class="section reveal" id="projects">
+  <p class="section-num">02 — Projects</p>
+  <h2>Six projects. All of them run.</h2>
+  <p class="section-intro">Five working showcase projects — each with runnable code, tests and a Dockerfile — plus my first public repo. 23 tests passing, 0 failed.</p>
+  <div class="work-grid" id="workGrid">
+    <article class="work-card" data-skills="RAG Retrieval Embeddings FastAPI Python Docker TF-IDF Vector search Evaluation">
+      <span class="work-num">01 / 06</span>
+      <h3><a href="../projects/rag-doc-qa/">RAG Doc Q&amp;A</a></h3>
+      <p>Ask questions over documents and get grounded answers with citations. FastAPI + TF-IDF retrieval, 12 sample docs, 5 pytest tests passing.</p>
+      <ul class="tags"><li>RAG</li><li>FastAPI</li><li>TF-IDF</li><li>Python</li><li>Docker</li></ul>
+      <a class="work-link" href="../projects/rag-doc-qa/">Open project →</a>
+    </article>
+    <article class="work-card" data-skills="SQL Python FastAPI NL-to-SQL Prompt engineering SQLite ETL">
+      <span class="work-num">02 / 06</span>
+      <h3><a href="../projects/data-copilot/">Data Copilot</a></h3>
+      <p>Plain English in, executable SQL out. Schema-aware NL-to-SQL with a read-only, guarded executor over a seeded SQLite database — 60 customers, 30 products, 200 orders. 5 pytest tests passing.</p>
+      <ul class="tags"><li>NL-to-SQL</li><li>Python</li><li>SQL</li><li>FastAPI</li></ul>
+      <a class="work-link" href="../projects/data-copilot/">Open project →</a>
+    </article>
+    <article class="work-card" data-skills="scikit-learn PyTorch concepts Python SQL Pandas NumPy Model evaluation FastAPI">
+      <span class="work-num">03 / 06</span>
+      <h3><a href="../projects/risk-predictor/">Risk Predictor</a></h3>
+      <p>Portfolio risk prediction with scikit-learn, served by a FastAPI <code>/predict</code> endpoint. Logistic Regression: accuracy 0.7817, F1 0.5911, vs a 0.70 majority-class baseline. 3 pytest tests passing.</p>
+      <ul class="tags"><li>scikit-learn</li><li>PyTorch concepts</li><li>FastAPI</li></ul>
+      <a class="work-link" href="../projects/risk-predictor/">Open project →</a>
+    </article>
+    <article class="work-card" data-skills="OpenAI API Python FastAPI Agents Prompt engineering">
+      <span class="work-num">04 / 06</span>
+      <h3><a href="../projects/auto-email-agent/">Auto Email Agent</a></h3>
+      <p>An agent that drafts outreach, replies and reminders, with intent detection, tone rules (formal / friendly / concise) and PII redaction. 5 pytest tests passing.</p>
+      <ul class="tags"><li>Agents</li><li>Python</li><li>FastAPI</li></ul>
+      <a class="work-link" href="../projects/auto-email-agent/">Open project →</a>
+    </article>
+    <article class="work-card" data-skills="RAG Evaluation Python FastAPI Retrieval">
+      <span class="work-num">05 / 06</span>
+      <h3><a href="../projects/llm-eval-harness/">LLM Eval Harness</a></h3>
+      <p>A small, honest harness for measuring LLM answers — faithfulness, relevance, citation coverage and latency — so &ldquo;better&rdquo; is a number. On the real RAG retriever: faithfulness 1.0, citation coverage 1.0. 5 pytest tests passing.</p>
+      <ul class="tags"><li>Evaluation</li><li>RAG</li><li>Python</li></ul>
+      <a class="work-link" href="../projects/llm-eval-harness/">Open project →</a>
+    </article>
+    <article class="work-card" data-skills="Python">
+      <span class="work-num">06 / 06</span>
+      <h3><a href="https://github.com/rohithrk37/basic-starter" target="_blank" rel="noopener">basic-starter</a></h3>
+      <p>A basic Python starter — Rohith&rsquo;s first public repo on GitHub.</p>
+      <ul class="tags"><li>Python</li><li>GitHub</li></ul>
+      <a class="work-link" href="https://github.com/rohithrk37/basic-starter" target="_blank" rel="noopener">Open ↗</a>
+    </article>
+  </div>
+
+  <!-- Mini-RAG demo -->
+  <div class="rag-box" id="demos">
+    <h3>Mini-RAG, live <span class="hint">— no backend, runs in your browser</span></h3>
+    <p class="section-intro">A real (tiny) retrieval pipeline running entirely client-side: TF-IDF over a built-in corpus of the showcase projects&rsquo; docs. It retrieves chunks, then composes a grounded answer <em>only</em> from what it retrieved — with citations. Try: <button class="sample-q" type="button" data-q="Who spent the most in the Data Copilot project?">top customer?</button> <button class="sample-q" type="button" data-q="How accurate is the Risk Predictor?">risk accuracy?</button> <button class="sample-q" type="button" data-q="What does the LLM Eval Harness measure?">eval scores?</button></p>
+    <form id="ragForm">
+      <label for="ragQuery">Ask about Rohith&rsquo;s projects</label>
+      <div class="rag-input-row">
+        <input id="ragQuery" type="text" autocomplete="off" placeholder="e.g. How accurate is the Risk Predictor?" value="How accurate is the Risk Predictor?">
+        <button class="btn btn-primary" type="submit">Retrieve &amp; answer</button>
+      </div>
+    </form>
+    <div class="rag-status" id="ragStatus" aria-live="polite">Ready. Corpus: 8 documents · TF-IDF retrieval · top-3 chunks.</div>
+    <div class="rag-results" id="ragResults" hidden>
+      <h3>Retrieved chunks</h3>
+      <ol id="ragChunks"></ol>
+      <h3>Grounded answer</h3>
+      <p id="ragAnswer"></p>
+      <p class="rag-note">Grounded only in the retrieved chunks above. If nothing relevant is retrieved, it says so instead of inventing an answer.</p>
+    </div>
+  </div>
+
+  <!-- Ask about Rohith -->
+  <div class="ask-box" id="ask">
+    <h3>Ask about Rohith <span class="hint">— answers from the portfolio only</span></h3>
+    <p>Same idea, different engine: keyword + intent matching over the facts on this page. It will not invent jobs, degrees, or numbers.</p>
+    <form id="askForm">
+      <div class="rag-input-row">
+        <input id="askQuery" type="text" autocomplete="off" placeholder="e.g. What is Data Copilot? How many tests pass?" aria-label="Ask about Rohith">
+        <button class="btn btn-ghost" type="submit">Ask</button>
+      </div>
+    </form>
+    <div class="ask-suggestions" role="group" aria-label="Suggested questions">
+      <button type="button" data-q="What is Data Copilot?">Data Copilot?</button>
+      <button type="button" data-q="How many tests pass?">Tests?</button>
+      <button type="button" data-q="How accurate is the Risk Predictor?">Risk accuracy?</button>
+      <button type="button" data-q="What skills does Rohith have?">Skills?</button>
+      <button type="button" data-q="Where can I find Rohith on GitHub?">GitHub?</button>
+    </div>
+    <p class="ask-answer" id="askAnswer" aria-live="polite">Ask anything above — or try &ldquo;What does the LLM Eval Harness measure?&rdquo;</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section reveal" id="about">
+  <p class="section-num">03 — About</p>
+  <h2>Working code, not just demos.</h2>
+  <div class="about-grid">
+    <div>
+      <p>I&rsquo;m Rohith RK, a developer building AI products in Python — retrieval systems, LLM agents and ML services that actually run. This portfolio is built around working code: every project below has runnable code, tests and a Dockerfile. I&rsquo;m deepening my work in LLMs, RAG and multi-agent systems, and shipping complete solutions, not just demos.</p>
+      <p>Design inspired by a public portfolio used as a style reference only — the projects, code and results here are my own.</p>
+    </div>
+    <div class="about-facts">
+      <h3>At a glance</h3>
+      <dl>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/rohithrk37" target="_blank" rel="noopener">github.com/rohithrk37</a></dd></div>
+        <div><dt>Focus</dt><dd>LLM agents · RAG · NL-to-SQL · Evaluation</dd></div>
+        <div><dt>Stack</dt><dd>Python · FastAPI · scikit-learn · Docker · GitHub Actions</dd></div>
+        <div><dt>Projects</dt><dd>5 runnable showcases + basic-starter</dd></div>
+        <div><dt>Tests</dt><dd>23 passing, 0 failing</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section reveal contact" id="contact">
+  <p class="section-num">04 — Contact</p>
+  <h2>Find me on GitHub.</h2>
+  <p class="section-intro">The code is the portfolio — start there.</p>
+  <div class="contact-links">
+    <a class="btn btn-primary" href="https://github.com/rohithrk37" target="_blank" rel="noopener">GitHub: rohithrk37 ↗</a>
+    <a class="btn btn-ghost" href="https://github.com/rohithrk37/rohith-portfolio" target="_blank" rel="noopener">Portfolio repo ↗</a>
+    <a class="btn btn-ghost" href="https://github.com/rohithrk37/basic-starter" target="_blank" rel="noopener">basic-starter ↗</a>
+  </div>
+  <p class="contact-note">No email or phone listed here — GitHub is the way to reach me for now.</p>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 Rohith RK · AI engineer building LLM products in Python</p>
+  <p>Built as a static site — no backend, no tracking. Design inspired by a public portfolio used as a style reference only; every project, number and result on this page comes from the working code in this repo.</p>
+  <p><a href="#top">Back to top ↑</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
