@@ -1,0 +1,3 @@
+# FastAPI for ML Services
+
+FastAPI is a modern Python web framework for building APIs, including machine learning services. It uses type hints and Pydantic models for request validation, generates OpenAPI documentation automatically at /docs, and runs on Uvicorn, an ASGI server. A typical ML service exposes a /health endpoint for liveness checks, a /predict or /ask endpoint for inference, and returns structured JSON with scores and metadata. FastAPI serving at scale benefits from async endpoints, request timeouts, and containerisation with Docker. This project follows that pattern exactly.
