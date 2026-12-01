@@ -1,0 +1,3 @@
+# Scikit-learn Pipelines
+
+Scikit-learn provides pipelines that chain preprocessing and modelling steps, for example TF-IDF vectorisation followed by a classifier. Pipelines prevent data leakage by fitting transformers only on training data, and they make a model reproducible as a single serialised object. Common steps include text vectorisation, scaling, feature selection, and a model such as logistic regression or a random forest. Cross-validation estimates how well the pipeline generalises. Model artifacts are saved with joblib so a serving process can load the exact trained pipeline.
