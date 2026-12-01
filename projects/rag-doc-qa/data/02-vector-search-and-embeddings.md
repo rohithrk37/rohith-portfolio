@@ -1,0 +1,3 @@
+# Vector Search and Embeddings
+
+Vector search represents text as dense numerical embeddings and finds neighbours by cosine similarity. Embeddings are produced by models trained to place semantically similar sentences close together in vector space. Compared with keyword search, vector search handles synonyms and paraphrases, for example matching 'car' with 'automobile'. A hybrid retriever combines BM25 keyword scores with vector similarity for better recall. Indexes such as FAISS and HNSW make nearest-neighbour search fast over millions of vectors. In this project the retriever uses TF-IDF vectors instead of neural embeddings so it runs fully offline with no API key, while keeping the same top-k retrieval interface.
