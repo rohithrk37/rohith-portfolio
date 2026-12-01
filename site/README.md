@@ -34,7 +34,7 @@ showcase projects in `../projects/` and their verified results:
   services, 1.0 eval faithfulness — all measured from the projects.
 - **Data Copilot preview:** the hero console card is an example from *our*
   Data Copilot project — top 5 customers by spend from its seeded SQLite
-  database (Noah Brown $11,512.40 on top), labelled as such.
+  database (Samuel Ortiz $6,696.36 on top), labelled as such.
 - **Contact:** GitHub only — https://github.com/rohithrk37. No email, phone
   or LinkedIn are known, so none are listed.
 
@@ -96,7 +96,7 @@ only resolve when `site/` and `projects/` sit side by side in the published tree
 ```bash
 node --check app.js
 python3 -m http.server 8000 --directory site &
-curl -s http://localhost:8000/ | grep -E "Rohith RK|rohithrk37|Noah Brown"
+curl -s http://localhost:8000/ | grep -E "Rohith RK|rohithrk37|Samuel Ortiz"
 curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8000/style.css
 curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8000/app.js
 # and confirm no trace of the previous owner's name, employers or
