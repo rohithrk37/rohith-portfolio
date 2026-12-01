@@ -5,9 +5,10 @@ leverage, liquidity, debt ratio, returns, market cap and sector — a
 scikit-learn pipeline (scaler + logistic regression vs. random forest),
 evaluated against a majority-class baseline.
 
-**Verified result:** Logistic Regression scored accuracy **0.7817** and F1
-**0.5911** (recall 0.5258), beating the 0.70 majority-class baseline; 3 pytest
-tests passing. The dataset here is synthetic but realistic and seeded.
+**Verified result:** Logistic Regression scored accuracy **0.795** and F1
+**0.5941** (recall 0.5) on the current `metrics.json` (3,000 rows), best model
+Random Forest **0.7967 / 0.6039**, beating the 0.70 majority-class baseline;
+3 pytest tests passing. The dataset here is synthetic but realistic and seeded.
 Run `python generate_data.py --rows 200000` for the full 200,000-row run.
 
 ## How it works
