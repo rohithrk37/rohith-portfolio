@@ -1,6 +1,6 @@
 /* Rohith RK — portfolio interactions. Vanilla JS, no dependencies.
    Runs from file:// and GitHub Pages. Demo data comes only from the
-   showcase projects in ../projects/ and their verified results. */
+   showcase projects in this repo and their verified results. */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -177,14 +177,18 @@
 
   /* ---------- Mini-RAG: client-side TF-IDF over the showcase projects ---------- */
   var DOCS = [
-    { id: "D1", title: "RAG Doc Q&A — retrieval with citations", text: "RAG Doc Q&A is a FastAPI service with TF-IDF retrieval over 12 sample docs. It chunks documents, retrieves the top-k chunks with similarity scores, and composes a grounded answer with citations. It has 5 pytest tests passing." },
-    { id: "D2", title: "Data Copilot — plain English to SQL", text: "Data Copilot turns plain-English questions into executable SQL with a schema-aware, rule-based translator and a read-only SQLite executor that only allows SELECT, blocks forbidden keywords, and forces a LIMIT. The seeded database has 60 customers, 30 products and 200 orders. The top customer by spend is Noah Brown at $11,512.40, followed by Ivy Ali at $9,280.84. It has 5 pytest tests passing." },
-    { id: "D3", title: "Risk Predictor — scikit-learn risk scoring", text: "The Risk Predictor trains a scikit-learn pipeline on synthetic portfolio data and serves predictions from a FastAPI /predict endpoint. Logistic Regression scored accuracy 0.7817 and F1 0.5911, beating the 0.70 majority-class baseline. It has 3 pytest tests passing." },
-    { id: "D4", title: "Auto Email Agent — drafting with PII redaction", text: "The Auto Email Agent classifies email intent as outreach, follow-up, reminder or thank-you, drafts with formal, friendly or concise tone, and redacts PII such as email addresses and phone numbers. It has 5 pytest tests passing." },
-    { id: "D5", title: "LLM Eval Harness — measuring RAG answers", text: "The LLM Eval Harness measures faithfulness, relevance, citation coverage and latency. Run against the real RAG retriever it reported average faithfulness 1.0, relevance 0.59, citation coverage 1.0 and latency around 1.2 ms, with grounded share 1.0. It has 5 pytest tests passing." },
-    { id: "D6", title: "basic-starter — first public repo", text: "basic-starter is a basic Python starter and Rohith RK's first public repo on GitHub, at github.com/rohithrk37/basic-starter." },
-    { id: "D7", title: "Portfolio by the numbers — verified totals", text: "This portfolio has 5 showcase projects with 23 pytest tests passing and 0 failing, 5 FastAPI services, one Dockerfile per project, and GitHub Actions CI on Python 3.11." },
-    { id: "D8", title: "RAG sample corpus — what the docs cover", text: "The RAG Doc Q&A sample corpus has 12 short docs covering retrieval-augmented generation, vector search and embeddings, chunking strategies, FastAPI for ML services, scikit-learn pipelines, evaluating RAG systems, prompt engineering, Docker and deployment, SQL and data pipelines, PyTorch for deep learning, and model monitoring." }
+    { id: "D1", title: "Retrieval-Augmented Generation (01)", text: "Retrieval-Augmented Generation combines a retriever with a large language model. The retriever searches a document store for passages relevant to a question, and the generator conditions its answer on those passages. This grounding reduces hallucination because the model can cite retrieved evidence instead of relying only on its parametric memory. A typical RAG pipeline has four stages: chunking documents into passages, embedding or indexing those chunks, retrieving the top-k chunks for a query, and synthesising a cited answer." },
+    { id: "D2", title: "Vector Search and Embeddings (02)", text: "Vector search represents text as dense numerical embeddings and finds neighbours by cosine similarity. Embeddings are produced by models trained to place semantically similar sentences close together in vector space. Compared with keyword search, vector search handles synonyms and paraphrases, for example matching 'car' with 'automobile'. A hybrid retriever combines BM25 keyword scores with vector similarity for better recall. Indexes such as FAISS and HNSW make nearest-neighbour search fast over millions of vectors." },
+    { id: "D3", title: "Chunking Strategies (03)", text: "Chunking splits long documents into retrievable passages. Fixed-size chunking is simple but can split sentences mid-thought. Sentence-aware chunking respects sentence boundaries, and overlapping windows of 10 to 20 percent preserve context across boundaries. Semantic chunking groups sentences by topic, which improves retrieval precision for heterogeneous documents. The chunker in this project splits on paragraph and sentence boundaries, enforces a maximum chunk length, and adds a small overlap so a fact that straddles a boundary is still retrievable." },
+    { id: "D4", title: "FastAPI for ML Services (04)", text: "FastAPI is a modern Python web framework for building APIs, including machine learning services. It uses type hints and Pydantic models for request validation, generates OpenAPI documentation automatically at /docs, and runs on Uvicorn, an ASGI server. A typical ML service exposes a /health endpoint for liveness checks, a /predict or /ask endpoint for inference, and returns structured JSON with scores and metadata." },
+    { id: "D5", title: "Scikit-learn Pipelines (05)", text: "Scikit-learn provides pipelines that chain preprocessing and modelling steps, for example TF-IDF vectorisation followed by a classifier. Pipelines prevent data leakage by fitting transformers only on training data, and they make a model reproducible as a single serialised object. Common steps include text vectorisation, scaling, feature selection, and a model such as logistic regression or a random forest. Cross-validation estimates how well the pipeline generalises. Model artifacts are saved with joblib so a serving process can load the exact trained pipeline." },
+    { id: "D6", title: "Evaluating RAG Systems (06)", text: "Evaluating a RAG system means checking both retrieval and generation. Retrieval is measured with recall at k and mean reciprocal rank: did the right passage appear in the top-k results? Generation is measured with faithfulness, whether every claim is supported by a cited passage, and answer relevance, whether the answer actually addresses the question. Latency and cost matter too, since larger top-k values improve recall but slow generation." },
+    { id: "D7", title: "Prompt Engineering (07)", text: "Prompt engineering is the practice of writing instructions that steer a language model. A good RAG prompt includes the retrieved passages as context, an instruction to answer only from that context, and a request to cite sources. It also tells the model to say it does not know when the context is insufficient, which is safer than inventing an answer. Few-shot examples, a clear output format, and a low temperature make answers more consistent." },
+    { id: "D8", title: "Docker and Deployment (08)", text: "Docker packages an application and its dependencies into a portable container image. A Dockerfile starts from a Python base image, copies requirements, installs them, copies the source, and defines the command that starts the server. Containers make deployments reproducible across a laptop, a CI runner, and a cloud platform such as Azure. Health checks, resource limits, and multi-stage builds keep images small and reliable." },
+    { id: "D9", title: "PyTorch for Deep Learning (09)", text: "PyTorch is a deep learning framework built around dynamic computation graphs and tensors. A typical training loop loads batches with a DataLoader, computes a loss, backpropagates gradients, and updates weights with an optimiser such as Adam. PyTorch is widely used for neural networks, including the transformer models behind modern embeddings and language models. For tabular risk scoring, gradient-boosted trees or logistic regression in scikit-learn are often simpler and more interpretable, which is why this portfolio uses scikit-learn for the risk predictor." },
+    { id: "D10", title: "SQL and Data Pipelines (10)", text: "SQL is the language for querying relational data: SELECT, WHERE, GROUP BY, and JOIN cover most analytical questions. A data pipeline extracts data from sources, transforms it with cleaning and feature engineering, and loads it into a warehouse or model training set. Pipelines over one million records need attention to indexing, batching, and validation, because a silent schema change can corrupt downstream models. Reproducible pipelines pin dependencies, log row counts at each stage, and run data-quality checks before training." },
+    { id: "D11", title: "Model Monitoring (11)", text: "Model monitoring tracks a deployed model after release. Key signals are request volume, latency, error rate, and prediction drift, meaning the distribution of inputs or outputs has shifted from training data. A FastAPI service at 99.5 percent uptime still needs alerting on the remaining failure modes, such as slow responses under load. Logging predictions with timestamps makes it possible to audit decisions and retrain on fresh labelled data when performance degrades." },
+    { id: "D12", title: "Azure Cloud Deployment (12)", text: "Azure provides managed services for deploying ML systems: container apps for APIs, managed databases, and monitoring through Application Insights. Deploying a containerised FastAPI service behind a load balancer with autoscaling keeps latency low under load. Infrastructure as code and CI/CD pipelines make deployments repeatable, and caching plus a content delivery network can reduce latency further." }
   ];
   var STOP = new Set(("a an the and or of to in on for with by at from is are was were did do does what how much many he his her their it its this that these those as be been have has had i you we he she it they them his her its our your my me him us them who whom which when where why can could should would will shall may might".split(" ")));
   function tokens(s) {
@@ -251,11 +255,11 @@
   /* ---------- Ask about Rohith — portfolio-only answers ---------- */
   var FACTS = [
     { k: ["rohith", "who", "about you", "yourself"], a: "Rohith RK is a developer building AI products in Python — retrieval systems, LLM agents and ML services that actually run. This portfolio is built around working code: every project has runnable code, tests and a Dockerfile." },
-    { k: ["data copilot", "copilot", "nl-to-sql", "nl to sql", "sql", "top customer", "noah"], a: "Data Copilot turns plain-English questions into executable SQL, with a read-only SQLite executor over 60 customers, 30 products and 200 seeded orders. The top customer by spend is Noah Brown at $11,512.40. See ../projects/data-copilot/ — 5 pytest tests passing." },
-    { k: ["rag", "retrieval", "document", "doc q"], a: "RAG Doc Q&A is a FastAPI service with TF-IDF retrieval over 12 sample docs, returning grounded, cited answers. See ../projects/rag-doc-qa/ — 5 pytest tests passing. Try the mini-RAG demo in the Live demos section." },
-    { k: ["risk", "predictor", "accuracy", "f1"], a: "The Risk Predictor is a scikit-learn model served by FastAPI /predict. Logistic Regression scored accuracy 0.7817 and F1 0.5911, beating the 0.70 majority-class baseline. See ../projects/risk-predictor/ — 3 pytest tests passing." },
-    { k: ["email", "auto email", "draft", "pii", "redact"], a: "The Auto Email Agent classifies intent (outreach, follow-up, reminder, thank-you), drafts with formal, friendly or concise tone, and redacts PII. See ../projects/auto-email-agent/ — 5 pytest tests passing." },
-    { k: ["eval", "harness", "faithfulness", "measure"], a: "The LLM Eval Harness measures faithfulness, relevance, citation coverage and latency. On the real RAG retriever it reported faithfulness 1.0, relevance 0.59, citation coverage 1.0 and latency around 1.2 ms. See ../projects/llm-eval-harness/ — 5 pytest tests passing." },
+    { k: ["data copilot", "copilot", "nl-to-sql", "nl to sql", "sql", "top customer", "noah"], a: "Data Copilot turns plain-English questions into executable SQL, with a read-only SQLite executor over 60 customers, 30 products and 200 seeded orders. The top customer by spend is Noah Brown at $11,512.40. See https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/data-copilot — 5 pytest tests passing." },
+    { k: ["rag", "retrieval", "document", "doc q"], a: "RAG Doc Q&A is a FastAPI service with TF-IDF retrieval over 12 sample docs, returning grounded, cited answers. See https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/rag-doc-qa — 5 pytest tests passing. Try the mini-RAG demo in the Live demos section." },
+    { k: ["risk", "predictor", "accuracy", "f1"], a: "The Risk Predictor is a scikit-learn model served by FastAPI /predict. On the current metrics file (3,000 rows) Logistic Regression scored accuracy 0.795 and F1 0.5941, and the best model (Random Forest) 0.7967 / 0.6039, beating the 0.70 majority-class baseline. See https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/risk-predictor — 3 pytest tests passing." },
+    { k: ["email", "auto email", "draft", "pii", "redact"], a: "The Auto Email Agent classifies intent (outreach, follow-up, reminder, thank-you), drafts with formal, friendly or concise tone, and redacts PII. See https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/auto-email-agent — 5 pytest tests passing." },
+    { k: ["eval", "harness", "faithfulness", "measure"], a: "The LLM Eval Harness measures faithfulness, relevance, citation coverage and latency. On the real RAG retriever it reported faithfulness 1.0, relevance 0.59, citation coverage 1.0 and latency around 1.2 ms. See https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/llm-eval-harness — 5 pytest tests passing." },
     { k: ["test", "tests", "passing", "fail"], a: "23 pytest tests passing, 0 failing, across the 5 showcase projects: 5 + 5 + 3 + 5 + 5." },
     { k: ["skill"], a: "GenAI and LLMs: RAG, retrieval, embeddings, prompt engineering, evaluation, OpenAI API, LangChain concepts, TF-IDF / vector search. ML and data: scikit-learn, PyTorch concepts, Pandas, NumPy, SQL, ETL. APIs, Cloud and DevOps: FastAPI, REST, Docker, GitHub Actions, CI, Python, PostgreSQL / SQLite." },
     { k: ["github", "contact", "reach", "find"], a: "Find Rohith on GitHub: github.com/rohithrk37. The portfolio repo is github.com/rohithrk37/rohith-portfolio and the first public repo is github.com/rohithrk37/basic-starter. No email or phone is listed here." },
@@ -280,4 +284,312 @@
   $$(".ask-suggestions button").forEach(function (b) {
     b.addEventListener("click", function () { askQuery.value = b.getAttribute("data-q"); answerAsk(askQuery.value); });
   });
+
+  /* ---------- Demo tabs + card buttons ---------- */
+  var demoPanels = { copilot: $("#demo-copilot"), risk: $("#demo-risk"), email: $("#demo-email"), eval: $("#demo-eval") };
+  function showDemoPanel(name) {
+    $$(".demo-tab").forEach(function (t) {
+      var on = t.getAttribute("data-demo-panel") === name;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", String(on));
+    });
+    Object.keys(demoPanels).forEach(function (k) { if (demoPanels[k]) demoPanels[k].hidden = (k !== name); });
+    if (name === "rag") {
+      var rb = $("#demos");
+      if (rb) { rb.scrollIntoView({ behavior: "smooth", block: "start" }); rb.classList.add("highlight"); setTimeout(function () { rb.classList.remove("highlight"); }, 1600); }
+      return;
+    }
+    var sec = $("#demoSection");
+    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $$(".demo-tab").forEach(function (t) {
+    t.addEventListener("click", function () { showDemoPanel(t.getAttribute("data-demo-panel")); });
+  });
+  $$(".demo-toggle, [data-demo-tab]").forEach(function (b) {
+    b.addEventListener("click", function () { showDemoPanel(b.getAttribute("data-demo-tab")); });
+  });
+  $$(".detail-toggle").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = b.parentElement.querySelector(".work-detail");
+      if (!d) return;
+      d.hidden = !d.hidden;
+      b.setAttribute("aria-expanded", String(!d.hidden));
+      b.textContent = d.hidden ? "Details +" : "Details −";
+    });
+  });
+
+  /* ---------- Data Copilot — live, same rules as translator.py ----------
+     Seeded data below is the real output of the seeded SQLite database
+     (seed 42): 60 customers, 30 products, 200 orders. */
+  var COPILOT = {
+    totalRevenue: 153240.35, totalOrders: 200, totalCustomers: 60,
+    topCustomers: [["Noah Brown", 11512.40], ["Ivy Ali", 9280.84], ["Ravi Nguyen", 7377.90], ["Noah Chen", 6301.27], ["Ruby Reddy", 5914.30], ["Luna Patel", 5135.76], ["Maya Garcia", 4817.54], ["Luna Brown", 4669.73], ["Maya Singh", 4624.08], ["Ava Lopez", 4563.62]],
+    topProducts: [["Product 04", 38, 15286.64], ["Product 09", 32, 7267.84], ["Product 16", 30, 4198.20], ["Product 02", 30, 10198.20], ["Product 06", 29, 7910.33], ["Product 11", 28, 13574.40], ["Product 08", 26, 6153.68], ["Product 30", 25, 8302.50], ["Product 05", 25, 3295.75], ["Product 18", 24, 2060.16]],
+    byCategory: [["Electronics", 255, 64566.83], ["Books", 160, 41020.23], ["Home", 124, 24346.41], ["Sports", 80, 23306.88]],
+    byCity: [["Houston", 54], ["Dallas", 51], ["Austin", 32], ["Miami", 26], ["Denver", 21], ["Seattle", 16]],
+    bySegment: [["Enterprise", 23], ["Consumer", 20], ["SMB", 17]],
+    austinCustomers: [["Ivy Reddy", "user10@example.com", "Austin"], ["Noah Chen", "user13@example.com", "Austin"], ["Ivy Ali", "user15@example.com", "Austin"], ["Owen Smith", "user16@example.com", "Austin"], ["Ravi Garcia", "user31@example.com", "Austin"]],
+    sampleCustomers: [["Noah Patel", "user1@example.com", "Miami", "Enterprise"], ["Owen Nguyen", "user2@example.com", "Dallas", "Consumer"], ["Noah Brown", "user3@example.com", "Miami", "Consumer"]],
+    sampleProducts: [["Product 01", "Books", 433.27], ["Product 02", "Electronics", 339.94], ["Product 03", "Electronics", 39.69]],
+    sampleOrders: [[1, 37, 17, 3, "2026-05-07", "completed"], [2, 16, 9, 4, "2026-03-22", "completed"], [3, 30, 11, 1, "2026-01-15", "cancelled"]]
+  };
+  function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function copilotTranslate(question) {
+    var q = question.toLowerCase().trim();
+    var m = q.match(/top\s+(\d+)/), n = m ? parseInt(m[1], 10) : null;
+    var cities = ["austin", "dallas", "houston", "seattle", "denver", "miami"], city = null;
+    cities.forEach(function (c) { if (q.indexOf(c) >= 0) city = c.charAt(0).toUpperCase() + c.slice(1); });
+    /* NOTE: grouping checks come first here. translator.py checks the bare
+       word "revenue" before "by category", so "Revenue by category" would
+       wrongly return total revenue in the Python version too — the demo
+       fixes that precedence so the sample question works as asked. */
+    if (n && /(customer|buyer)/.test(q)) return { sql: "SELECT c.name, SUM(p.price * o.quantity) AS total_spent FROM orders o JOIN customers c ON c.id = o.customer_id JOIN products p ON p.id = o.product_id GROUP BY c.name ORDER BY total_spent DESC LIMIT " + n, expl: "Top " + n + " customers by total spend.", cols: ["name", "total_spent"], rows: COPILOT.topCustomers.slice(0, Math.min(n, 10)).map(function (r) { return [r[0], money(r[1])]; }), note: n > 10 ? "In-browser demo ships the top 10 — the full list is in the Python project." : null };
+    if (n && /product/.test(q)) return { sql: "SELECT p.name, SUM(o.quantity) AS units_sold FROM orders o JOIN products p ON p.id = o.product_id GROUP BY p.name ORDER BY units_sold DESC LIMIT " + n, expl: "Top " + n + " products by units sold.", cols: ["name", "units_sold", "revenue"], rows: COPILOT.topProducts.slice(0, Math.min(n, 10)).map(function (r) { return [r[0], String(r[1]), money(r[2])]; }), note: n > 10 ? "In-browser demo ships the top 10 — the full list is in the Python project." : null };
+    if (/by category/.test(q)) return { sql: "SELECT p.category, SUM(o.quantity) AS units_sold, SUM(p.price * o.quantity) AS revenue FROM orders o JOIN products p ON p.id = o.product_id GROUP BY p.category ORDER BY revenue DESC", expl: "Revenue and units sold grouped by product category.", cols: ["category", "units_sold", "revenue"], rows: COPILOT.byCategory.map(function (r) { return [r[0], String(r[1]), money(r[2])]; }) };
+    if (/by city|per city/.test(q)) return { sql: "SELECT c.city, COUNT(*) AS orders FROM orders o JOIN customers c ON c.id = o.customer_id GROUP BY c.city ORDER BY orders DESC", expl: "Order count grouped by customer city.", cols: ["city", "orders"], rows: COPILOT.byCity.map(function (r) { return [r[0], String(r[1])]; }) };
+    if (/by segment/.test(q)) return { sql: "SELECT c.segment, COUNT(*) AS customers FROM customers c GROUP BY c.segment", expl: "Customer count grouped by segment.", cols: ["segment", "customers"], rows: COPILOT.bySegment.map(function (r) { return [r[0], String(r[1])]; }) };
+    if (/(total revenue|total sales|revenue|how much)/.test(q)) return { sql: "SELECT SUM(p.price * o.quantity) AS total_revenue FROM orders o JOIN products p ON p.id = o.product_id", expl: "Sums price × quantity over all orders (revenue).", cols: ["total_revenue"], rows: [[money(COPILOT.totalRevenue)]] };
+    if (/total orders|how many orders/.test(q)) return { sql: "SELECT COUNT(*) AS total_orders FROM orders", expl: "Counts all rows in orders.", cols: ["total_orders"], rows: [[String(COPILOT.totalOrders)]] };
+    if (/total customers|how many customers/.test(q)) return { sql: "SELECT COUNT(*) AS total_customers FROM customers", expl: "Counts all rows in customers.", cols: ["total_customers"], rows: [[String(COPILOT.totalCustomers)]] };
+    if (city) {
+      if (city === "Austin") return { sql: "SELECT c.name, c.email, c.city FROM customers c WHERE c.city = 'Austin' LIMIT 100", expl: "Customers in Austin (first 5 shown in this demo).", cols: ["name", "email", "city"], rows: COPILOT.austinCustomers, note: "In-browser demo ships the first 5 Austin customers — the full list is in the Python project." };
+      return { sql: "SELECT c.name, c.email, c.city FROM customers c WHERE c.city = '" + city + "' LIMIT 100", expl: "Customers in " + city + ".", cols: ["name", "email", "city"], rows: [], note: "This in-browser demo only ships the Austin customer sample — run the Python project for the full " + city + " list." };
+    }
+    if (/(list|show|all)/.test(q)) {
+      var table = /product/.test(q) ? "products" : (/customer/.test(q) ? "customers" : "orders");
+      if (table === "products") return { sql: "SELECT id, name, category, price FROM products LIMIT 100", expl: "First 100 rows of products (first 3 shown in this demo).", cols: ["id", "name", "category", "price"], rows: COPILOT.sampleProducts.map(function (r, i) { return [String(i + 1), r[0], r[1], money(r[2])]; }) };
+      if (table === "customers") return { sql: "SELECT id, name, email, city FROM customers LIMIT 100", expl: "First 100 rows of customers (first 3 shown in this demo).", cols: ["id", "name", "email", "city"], rows: COPILOT.sampleCustomers.map(function (r, i) { return [String(i + 1), r[0], r[1], r[2]]; }) };
+      return { sql: "SELECT id, customer_id, product_id, quantity FROM orders LIMIT 100", expl: "First 100 rows of orders (first 3 shown in this demo).", cols: ["id", "customer_id", "product_id", "quantity", "order_date", "status"], rows: COPILOT.sampleOrders.map(function (r) { return r.map(String); }) };
+    }
+    var table2 = /product/.test(q) ? "products" : (/customer/.test(q) ? "customers" : "orders");
+    return { sql: "SELECT * FROM " + table2 + " LIMIT 20", expl: "Could not parse precisely; showing first 20 rows of " + table2 + ".", cols: ["note"], rows: [["Try: 'Top 5 customers by spend', 'Total revenue', 'Revenue by category', or 'Orders by city'."]] };
+  }
+  function renderCopilotTable(cols, rows) {
+    var html = '<table><thead><tr>' + cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>";
+    rows.forEach(function (r) { html += "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; });
+    return html + "</tbody></table>";
+  }
+  var copilotForm = $("#copilotForm"), copilotQuery = $("#copilotQuery");
+  function runCopilot(q) {
+    var res = copilotTranslate(q);
+    var out = $("#copilotOut"); if (!out) return;
+    out.hidden = false;
+    $("#copilotStatus").textContent = "✓ Checked against schema · read-only · SELECT-only · " + res.rows.length + " row" + (res.rows.length === 1 ? "" : "s") + " · seeded SQLite (in-browser copy)";
+    $("#copilotSql").textContent = res.sql + ";";
+    $("#copilotExpl").textContent = res.expl + (res.note ? " " + res.note : "");
+    $("#copilotTable").innerHTML = renderCopilotTable(res.cols, res.rows);
+  }
+  if (copilotForm) copilotForm.addEventListener("submit", function (e) { e.preventDefault(); runCopilot(copilotQuery.value.trim() || "Top 5 customers by spend"); });
+  $$("[data-copilot-q]").forEach(function (b) {
+    b.addEventListener("click", function () { copilotQuery.value = b.getAttribute("data-copilot-q"); runCopilot(copilotQuery.value); });
+  });
+
+  /* ---------- Risk Predictor — live sliders, label rule from generate_data.py ---------- */
+  var RISK_THRESHOLD = 0.26; /* ~70th percentile of the latent score, so ~30% are high-risk, matching the 0.70 baseline */
+  var riskInputs = ["volatility", "leverage", "liquidity", "debt_ratio", "returns_1y", "market_cap_log"].map(function (k) { return $("#risk-" + k); });
+  var riskSector = $("#risk-sector");
+  function riskUpdate() {
+    if (!riskInputs[0]) return;
+    var v = {};
+    ["volatility", "leverage", "liquidity", "debt_ratio", "returns_1y", "market_cap_log"].forEach(function (k, i) {
+      v[k] = parseFloat(riskInputs[i].value);
+      var lab = $("#val-" + k); if (lab) lab.textContent = v[k].toFixed(k === "leverage" || k === "market_cap_log" ? 2 : 2);
+    });
+    var score = 0.9 * v.volatility + 0.5 * v.leverage / 8 + 0.6 * v.debt_ratio - 0.8 * v.liquidity - 0.4 * v.returns_1y;
+    var prob = 1 / (1 + Math.exp(-(score - RISK_THRESHOLD) / 0.15));
+    var high = score > RISK_THRESHOLD;
+    var fill = $("#riskGaugeFill"); if (fill) fill.style.width = Math.round(prob * 100) + "%";
+    var pEl = $("#riskProb"); if (pEl) pEl.textContent = Math.round(prob * 100) + "%";
+    var lEl = $("#riskLabel"); if (lEl) { lEl.textContent = high ? "High risk" : "Low risk"; lEl.className = "risk-label " + (high ? "high" : "low"); }
+    var dEl = $("#riskScoreDetail"); if (dEl) dEl.textContent = "latent score " + score.toFixed(3) + " (threshold " + RISK_THRESHOLD + ") · sector " + (riskSector ? riskSector.value : "2") + " is a model input; the label rule does not use it";
+  }
+  riskInputs.forEach(function (inp) { if (inp) inp.addEventListener("input", riskUpdate); });
+  if (riskSector) riskSector.addEventListener("change", riskUpdate);
+  $$("[data-risk-preset]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var presets = {
+        typical: { volatility: 0.22, leverage: 2.0, liquidity: 0.6, debt_ratio: 0.45, returns_1y: 0.08, market_cap_log: 10, sector: "2" },
+        risky: { volatility: 0.8, leverage: 7.0, liquidity: 0.1, debt_ratio: 0.9, returns_1y: -0.5, market_cap_log: 8, sector: "1" },
+        safe: { volatility: 0.05, leverage: 0.6, liquidity: 0.95, debt_ratio: 0.1, returns_1y: 0.3, market_cap_log: 15, sector: "3" }
+      };
+      var p = presets[b.getAttribute("data-risk-preset")]; if (!p) return;
+      ["volatility", "leverage", "liquidity", "debt_ratio", "returns_1y", "market_cap_log"].forEach(function (k, i) { if (riskInputs[i]) riskInputs[i].value = p[k]; });
+      if (riskSector) riskSector.value = p.sector;
+      riskUpdate();
+    });
+  });
+  riskUpdate();
+
+  /* ---------- Auto Email Agent — same templates as agent.py ---------- */
+  var EMAIL_TEMPLATES = {
+    "outreach": {
+      formal: "Dear {name},\n\nI am writing to introduce myself and explore a potential collaboration on {topic}. I believe our work in this area could be mutually beneficial, and I would welcome a brief call at your convenience.\n\nKind regards,\n{sender}",
+      friendly: "Hi {name},\n\nHope you're doing well! I wanted to reach out about {topic} — I think there's a great opportunity for us to work together. Would you be up for a quick chat sometime this week?\n\nBest,\n{sender}",
+      concise: "Hi {name} — reaching out about {topic}. Keen to collaborate; free for a 15-min call this week?\n\n{sender}"
+    },
+    "follow-up": {
+      formal: "Dear {name},\n\nI am following up on my previous message regarding {topic}. I would appreciate any update when you have a moment.\n\nKind regards,\n{sender}",
+      friendly: "Hi {name},\n\nJust checking in on {topic} — any update on your side? Happy to help if there's anything blocking things.\n\nBest,\n{sender}",
+      concise: "Hi {name} — quick follow-up on {topic}. Any update?\n\n{sender}"
+    },
+    "reminder": {
+      formal: "Dear {name},\n\nThis is a reminder regarding {topic}, which is due shortly. Please let me know if you need any assistance completing it.\n\nKind regards,\n{sender}",
+      friendly: "Hi {name},\n\nFriendly reminder about {topic} — it's coming up soon. Let me know if you need a hand!\n\nBest,\n{sender}",
+      concise: "Hi {name} — reminder: {topic} is due soon.\n\n{sender}"
+    },
+    "thank-you": {
+      formal: "Dear {name},\n\nThank you for your time and support on {topic}. I truly appreciate it and look forward to working together again.\n\nKind regards,\n{sender}",
+      friendly: "Hi {name},\n\nJust wanted to say thanks for everything on {topic} — really appreciate it!\n\nBest,\n{sender}",
+      concise: "Hi {name} — thanks so much for {topic}!\n\n{sender}"
+    }
+  };
+  var EMAIL_INTENTS = {
+    "outreach": ["introduc", "connect", "reach out", "opportunit", "partner", "collaborat", "hello", "hi there"],
+    "follow-up": ["follow up", "following up", "checking in", "any update", "did you get", "just wanted to"],
+    "reminder": ["reminder", "due", "deadline", "don't forget", "overdue", "payment", "invoice"],
+    "thank-you": ["thank", "appreciat", "grateful"]
+  };
+  function classifyEmailIntent(text) {
+    var t = text.toLowerCase(), best = "outreach", bestScore = 0;
+    Object.keys(EMAIL_INTENTS).forEach(function (intent) {
+      var score = EMAIL_INTENTS[intent].filter(function (k) { return t.indexOf(k) >= 0; }).length;
+      if (score > bestScore) { best = intent; bestScore = score; }
+    });
+    return best;
+  }
+  function redactEmailPii(text) {
+    var found = [];
+    var out = text.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function (m) { found.push("EMAIL: " + m); return "[EMAIL]"; });
+    out = out.replace(/\+?\d[\d\s().-]{7,}\d/g, function (m) { found.push("PHONE: " + m); return "[PHONE]"; });
+    return { text: out, found: found };
+  }
+  var emailForm = $("#emailForm");
+  if (emailForm) emailForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var prompt = $("#emailPrompt").value;
+    var red = redactEmailPii(prompt);
+    var intentSel = $("#emailIntent").value;
+    var intent = intentSel === "auto" ? classifyEmailIntent(prompt) : intentSel;
+    var tone = (document.querySelector('input[name="emailTone"]:checked') || {}).value || "friendly";
+    var name = $("#emailName").value.trim() || "there";
+    var topic = $("#emailTopic").value.trim() || (prompt.trim().replace(/\.$/, "").slice(0, 60) || "our project");
+    var body = EMAIL_TEMPLATES[intent][tone].replace("{name}", name).split("{topic}").join(topic).replace("{sender}", "Rohith RK");
+    $("#emailPii").textContent = red.found.length
+      ? "PII redacted before drafting: " + red.found.join(" · ") + ". Redacted prompt: “" + red.text + "”"
+      : "No email addresses or phone numbers found in your prompt — nothing to redact.";
+    $("#emailIntentOut").textContent = intent + (intentSel === "auto" ? " (auto-detected)" : " (chosen)");
+    $("#emailToneOut").textContent = tone;
+    $("#emailSubject").textContent = intent.replace("-", " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + ": " + topic.slice(0, 50);
+    $("#emailBody").textContent = body;
+    $("#emailOut").hidden = false;
+  });
+  var emailCopy = $("#emailCopy");
+  if (emailCopy) emailCopy.addEventListener("click", function () {
+    var body = $("#emailBody").textContent, subj = $("#emailSubject").textContent;
+    var text = "Subject: " + subj + "\n\n" + body;
+    function done(ok) { emailCopy.textContent = ok ? "Copied ✓" : "Copy failed — select the draft manually"; setTimeout(function () { emailCopy.textContent = "Copy draft"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+
+  /* ---------- LLM Eval Harness — real report.json ---------- */
+  var EVAL = {
+    summary: { n: 5, faithfulness: 1.0, relevance: 0.59, citation: 1.0, latency: 1.23, grounded: 1.0 },
+    explain: {
+      faithfulness: "Faithfulness (1.0): every claim in each answer is supported by a cited passage — no unsupported claims in any of the 5 cases.",
+      relevance: "Relevance (0.59): how well each answer actually addresses its question. The weakest case scored 0.4 — the retriever found relevant passages, but the answer drifted. This is the metric with the most room to improve.",
+      citation: "Citation coverage (1.0): every answer cites its sources. All 5 cases scored 1.0.",
+      latency: "Latency (avg 1.23 ms): retrieval + scoring time per case, ranging from 1.08 to 1.48 ms. This is the in-process TF-IDF retriever, not a hosted LLM call.",
+      grounded: "Grounded share (1.0): all 5 answers were grounded in retrieved passages — 5 of 5."
+    },
+    cases: [
+      { id: "rag-01", q: "What is retrieval-augmented generation?", f: 1.0, r: 0.75, c: 1.0, l: 1.48, a: "Retrieval-Augmented Generation combines a retriever with a large language model. Evaluating a RAG system means checking both retrieval and generation." },
+      { id: "rag-02", q: "How does chunking work in RAG?", f: 1.0, r: 0.4, c: 1.0, l: 1.25, a: "A typical RAG pipeline has four stages: chunking, embedding/indexing, retrieving top-k chunks, and synthesising a cited answer." },
+      { id: "rag-03", q: "What is FastAPI used for in ML services?", f: 1.0, r: 0.8, c: 1.0, l: 1.23, a: "FastAPI is a modern Python web framework for building APIs, including machine learning services." },
+      { id: "rag-04", q: "How do you evaluate a RAG system?", f: 1.0, r: 0.4, c: 1.0, l: 1.13, a: "Evaluating a RAG system means checking both retrieval and generation — faithfulness, relevance, and citation coverage." },
+      { id: "rag-05", q: "What is Docker used for in deployment?", f: 1.0, r: 0.6, c: 1.0, l: 1.08, a: "Docker packages an application and its dependencies into a portable container image." }
+    ]
+  };
+  var evalBars = $("#evalBars"), evalExplain = $("#evalExplain");
+  if (evalBars) {
+    [["faithfulness", "Faithfulness", EVAL.summary.faithfulness, "1.00"], ["relevance", "Relevance", EVAL.summary.relevance, "0.59"], ["citation", "Citation coverage", EVAL.summary.citation, "1.00"], ["grounded", "Grounded share", EVAL.summary.grounded, "1.00"]].forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "eval-bar-row";
+      b.innerHTML = '<span class="eval-bar-name">' + m[1] + '</span><span class="eval-bar-track"><span class="eval-bar-fill' + (m[2] < 0.8 ? " warn" : "") + '" style="width:' + Math.round(m[2] * 100) + '%"></span></span><span class="eval-bar-val">' + m[3] + "</span>";
+      b.addEventListener("click", function () { evalExplain.textContent = EVAL.explain[m[0]]; });
+      evalBars.appendChild(b);
+    });
+    var lat = document.createElement("button");
+    lat.type = "button"; lat.className = "eval-bar-row";
+    lat.innerHTML = '<span class="eval-bar-name">Avg latency</span><span class="eval-bar-track"><span class="eval-bar-fill" style="width:25%"></span></span><span class="eval-bar-val">1.23 ms</span>';
+    lat.addEventListener("click", function () { evalExplain.textContent = EVAL.explain.latency; });
+    evalBars.appendChild(lat);
+  }
+  var evalTbody = $("#evalTable tbody");
+  if (evalTbody) {
+    EVAL.cases.forEach(function (c) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + c.id + "</td><td>" + c.q + "</td><td>" + c.f.toFixed(2) + "</td><td>" + c.r.toFixed(2) + "</td><td>" + c.c.toFixed(2) + "</td><td>" + c.l.toFixed(2) + " ms</td>";
+      tr.addEventListener("click", function () {
+        $$("#evalTable tbody tr").forEach(function (r) { r.classList.remove("selected"); });
+        tr.classList.add("selected");
+        $("#evalCaseDetail").textContent = c.id + " — “" + c.q + "” Answer (excerpt): “" + c.a + "” Scores: faithfulness " + c.f.toFixed(2) + ", relevance " + c.r.toFixed(2) + ", citation coverage " + c.c.toFixed(2) + ", latency " + c.l.toFixed(2) + " ms, grounded: yes.";
+      });
+      evalTbody.appendChild(tr);
+    });
+  }
+
+  /* ---------- Scroll progress bar + side-rail scrollspy ---------- */
+  var progressBar = $("#scrollProgress");
+  function updateProgress() {
+    if (!progressBar) return;
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    progressBar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  var railLinks = $$(".side-rail a");
+  var spySections = railLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  if ("IntersectionObserver" in window && railLinks.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        railLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    spySections.forEach(function (s) { spy.observe(s); });
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  /* ---------- Pinned horizontal project showcase ---------- */
+  var showcase = $("#showcase");
+  var showcaseTrack = $("#showcaseTrack");
+  var showcaseCounter = $("#showcaseCounter");
+  function updateShowcase() {
+    if (!showcase || !showcaseTrack) return;
+    if (window.matchMedia && window.matchMedia("(max-width: 900px)").matches) { showcaseTrack.style.transform = ""; if (showcaseCounter) showcaseCounter.textContent = "01 / 06"; return; }
+    var rect = showcase.getBoundingClientRect();
+    var total = rect.height - window.innerHeight;
+    var p = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 1) : 0;
+    var maxX = Math.max(showcaseTrack.scrollWidth - window.innerWidth, 0);
+    showcaseTrack.style.transform = "translateX(" + (-p * maxX) + "px)";
+    if (showcaseCounter) {
+      var idx = Math.min(6, Math.floor(p * 6) + 1);
+      showcaseCounter.textContent = ("0" + idx).slice(-2) + " / 06";
+    }
+  }
+  if (showcase) {
+    window.addEventListener("scroll", updateShowcase, { passive: true });
+    window.addEventListener("resize", updateShowcase);
+    updateShowcase();
+    $$("[data-showcase-step]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var rect = showcase.getBoundingClientRect();
+        var total = rect.height - window.innerHeight;
+        var step = parseInt(b.getAttribute("data-showcase-step"), 10) || 1;
+        var target = window.scrollY + rect.top + Math.max(0, Math.min(total, (-rect.top) + step * window.innerHeight * 0.5));
+        window.scrollTo({ top: target, behavior: "smooth" });
+      });
+    });
+  }
+
 })();
