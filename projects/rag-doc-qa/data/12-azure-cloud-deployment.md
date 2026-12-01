@@ -1,0 +1,3 @@
+# Azure Cloud Deployment
+
+Azure provides managed services for deploying ML systems: container apps for APIs, managed databases, and monitoring through Application Insights. Deploying a containerised FastAPI service behind a load balancer with autoscaling keeps latency low under load. Infrastructure as code and CI/CD pipelines make deployments repeatable, and caching plus a content delivery network can reduce latency further. This portfolio's projects are container-ready so the same image can run locally or on Azure.
