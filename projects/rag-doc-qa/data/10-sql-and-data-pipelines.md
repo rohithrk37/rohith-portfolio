@@ -1,0 +1,3 @@
+# SQL and Data Pipelines
+
+SQL is the language for querying relational data: SELECT, WHERE, GROUP BY, and JOIN cover most analytical questions. A data pipeline extracts data from sources, transforms it with cleaning and feature engineering, and loads it into a warehouse or model training set. Pipelines over one million records need attention to indexing, batching, and validation, because a silent schema change can corrupt downstream models. Reproducible pipelines pin dependencies, log row counts at each stage, and run data-quality checks before training.
