@@ -1,0 +1,3 @@
+# Prompt Engineering
+
+Prompt engineering is the practice of writing instructions that steer a language model. A good RAG prompt includes the retrieved passages as context, an instruction to answer only from that context, and a request to cite sources. It also tells the model to say it does not know when the context is insufficient, which is safer than inventing an answer. Few-shot examples, a clear output format, and a low temperature make answers more consistent. Prompt templates should be versioned like code, because small wording changes can change results.
