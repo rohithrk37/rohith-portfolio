@@ -1,0 +1,3 @@
+# Chunking Strategies
+
+Chunking splits long documents into retrievable passages. Fixed-size chunking is simple but can split sentences mid-thought. Sentence-aware chunking respects sentence boundaries, and overlapping windows of 10 to 20 percent preserve context across boundaries. Semantic chunking groups sentences by topic, which improves retrieval precision for heterogeneous documents. The chunker in this project splits on paragraph and sentence boundaries, enforces a maximum chunk length, and adds a small overlap so a fact that straddles a boundary is still retrievable.
