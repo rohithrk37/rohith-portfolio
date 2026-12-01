@@ -1,0 +1,3 @@
+# Retrieval-Augmented Generation (RAG)
+
+Retrieval-Augmented Generation combines a retriever with a large language model. The retriever searches a document store for passages relevant to a question, and the generator conditions its answer on those passages. This grounding reduces hallucination because the model can cite retrieved evidence instead of relying only on its parametric memory. A typical RAG pipeline has four stages: chunking documents into passages, embedding or indexing those chunks, retrieving the top-k chunks for a query, and synthesising a cited answer. Chunk size matters: chunks of 200 to 500 words usually balance context and precision. Evaluation focuses on faithfulness, relevance, and citation coverage.
