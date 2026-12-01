@@ -1,0 +1,33 @@
+{
+  "rows": 3000,
+  "features": [
+    "volatility",
+    "leverage",
+    "liquidity",
+    "debt_ratio",
+    "returns_1y",
+    "market_cap_log",
+    "sector"
+  ],
+  "baseline": {
+    "accuracy": 0.7,
+    "f1": 0.0,
+    "recall": 0.0
+  },
+  "logistic_regression": {
+    "accuracy": 0.795,
+    "f1": 0.5941,
+    "recall": 0.5
+  },
+  "random_forest": {
+    "accuracy": 0.7967,
+    "f1": 0.6039,
+    "recall": 0.5167
+  },
+  "best": "random_forest",
+  "best_metrics": {
+    "accuracy": 0.7967,
+    "f1": 0.6039,
+    "recall": 0.5167
+  }
+}
