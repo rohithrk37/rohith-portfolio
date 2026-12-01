@@ -51,6 +51,24 @@ def translate(question: str) -> dict:
     n = _top_n(q)
     city = _city(q)
 
+    # --- grouping (checked before totals: "revenue by category" is a
+    # grouping query, not a total) -----------------------------------------
+    if "by category" in q:
+        sql = ("SELECT p.category, SUM(o.quantity) AS units_sold, "
+               "SUM(p.price * o.quantity) AS revenue FROM orders o "
+               "JOIN products p ON p.id = o.product_id "
+               "GROUP BY p.category ORDER BY revenue DESC")
+        return _done(sql, "Revenue and units sold grouped by product category.", q)
+    if "by city" in q or "per city" in q:
+        sql = ("SELECT c.city, COUNT(*) AS orders FROM orders o "
+               "JOIN customers c ON c.id = o.customer_id "
+               "GROUP BY c.city ORDER BY orders DESC")
+        return _done(sql, "Order count grouped by customer city.", q)
+    if "by segment" in q:
+        sql = ("SELECT c.segment, COUNT(*) AS customers FROM customers c "
+               "GROUP BY c.segment")
+        return _done(sql, "Customer count grouped by segment.", q)
+
     # --- totals / revenue -------------------------------------------------
     if any(w in q for w in ("total revenue", "total sales", "revenue", "how much")):
         sql = ("SELECT SUM(p.price * o.quantity) AS total_revenue FROM orders o "
@@ -76,23 +94,6 @@ def translate(question: str) -> dict:
                "JOIN products p ON p.id = o.product_id "
                "GROUP BY p.name ORDER BY units_sold DESC LIMIT %d" % n)
         return _done(sql, f"Top {n} products by units sold.", q)
-
-    # --- grouping ---------------------------------------------------------
-    if "by category" in q:
-        sql = ("SELECT p.category, SUM(o.quantity) AS units_sold, "
-               "SUM(p.price * o.quantity) AS revenue FROM orders o "
-               "JOIN products p ON p.id = o.product_id "
-               "GROUP BY p.category ORDER BY revenue DESC")
-        return _done(sql, "Revenue and units sold grouped by product category.", q)
-    if "by city" in q or "per city" in q:
-        sql = ("SELECT c.city, COUNT(*) AS orders FROM orders o "
-               "JOIN customers c ON c.id = o.customer_id "
-               "GROUP BY c.city ORDER BY orders DESC")
-        return _done(sql, "Order count grouped by customer city.", q)
-    if "by segment" in q:
-        sql = ("SELECT c.segment, COUNT(*) AS customers FROM customers c "
-               "GROUP BY c.segment")
-        return _done(sql, "Customer count grouped by segment.", q)
 
     # --- filtered list ----------------------------------------------------
     if city:
