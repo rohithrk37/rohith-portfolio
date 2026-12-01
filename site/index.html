@@ -17,7 +17,16 @@
 </script>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <a class="skip" href="#projects">Skip to projects</a>
+<nav class="side-rail" aria-label="Sections">
+  <a href="#hero"><span class="rail-num">01</span><span class="rail-label">Intro</span></a>
+  <a href="#expertise"><span class="rail-num">02</span><span class="rail-label">Expertise</span></a>
+  <a href="#projects"><span class="rail-num">03</span><span class="rail-label">Work</span></a>
+  <a href="#demoSection"><span class="rail-num">04</span><span class="rail-label">Demos</span></a>
+  <a href="#about"><span class="rail-num">05</span><span class="rail-label">About</span></a>
+  <a href="#contact"><span class="rail-num">06</span><span class="rail-label">Contact</span></a>
+</nav>
 <header class="nav" id="top">
   <a class="brand" href="#top">Rohith RK<span class="dot">.</span></a>
   <nav aria-label="Primary">
@@ -47,6 +56,7 @@
       <div class="hero-cta">
         <a class="btn btn-primary" href="#projects">View projects ↓</a>
         <a class="btn btn-ghost" href="#contact">Contact →</a>
+        <a class="btn btn-ghost scroll-cue" href="#expertise">Scroll ↓</a>
       </div>
       <dl class="metrics" id="metrics">
         <div class="metric"><dt>Showcase projects</dt><dd><span class="count" data-target="5" data-suffix="">0</span></dd><dd class="metric-sub">RAG · NL-to-SQL · ML · Agents · Eval</dd></div>
@@ -82,7 +92,7 @@ GROUP BY c.name ORDER BY total_spent DESC LIMIT 5;</code></pre>
           <tr><td>Ruby Reddy</td><td>$5,914.30</td><td><span class="bar" style="--w:51%"></span></td></tr>
         </tbody>
       </table>
-      <p class="console-foot">Example from the Data Copilot project in this repo — <a href="../projects/data-copilot/">open the project →</a></p>
+      <p class="console-foot">Example from the Data Copilot project in this repo — <a href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/data-copilot">open the project →</a> · <button class="sample-q" type="button" data-demo-tab="copilot">Try it live ↓</button></p>
     </aside>
   </div>
 </section>
@@ -130,38 +140,79 @@ GROUP BY c.name ORDER BY total_spent DESC LIMIT 5;</code></pre>
   <div class="work-grid" id="workGrid">
     <article class="work-card" data-skills="RAG Retrieval Embeddings FastAPI Python Docker TF-IDF Vector search Evaluation">
       <span class="work-num">01 / 06</span>
-      <h3><a href="../projects/rag-doc-qa/">RAG Doc Q&amp;A</a></h3>
+      <h3><a href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/rag-doc-qa">RAG Doc Q&amp;A</a></h3>
       <p>Ask questions over documents and get grounded answers with citations. FastAPI + TF-IDF retrieval, 12 sample docs, 5 pytest tests passing.</p>
       <ul class="tags"><li>RAG</li><li>FastAPI</li><li>TF-IDF</li><li>Python</li><li>Docker</li></ul>
-      <a class="work-link" href="../projects/rag-doc-qa/">Open project →</a>
+      <a class="work-link" href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/rag-doc-qa">Open project →</a>
+      <button class="btn btn-ghost btn-small demo-toggle" type="button" data-demo-tab="rag" aria-expanded="false">Try the live demo ↓</button>
+      <button class="btn btn-ghost btn-small detail-toggle" type="button" aria-expanded="false">Details +</button>
+      <div class="work-detail" hidden>
+        <p><strong>How it works:</strong> documents are chunked, indexed with TF-IDF, and the top-k chunks are retrieved with cosine similarity; the answer is composed only from retrieved chunks, with citations.</p>
+        <p><strong>Tests:</strong> 5 pytest tests passing · <strong>Corpus:</strong> 12 docs in <code>projects/rag-doc-qa/data/</code> · <strong>Stack:</strong> FastAPI, TF-IDF, Docker</p>
+        <pre class="console-sql"><code>POST /ask {"question": "What is RAG?"}
+→ {"answer": "...", "sources": ["01-...md"], "scores": [0.42]}</code></pre>
+      </div>
     </article>
     <article class="work-card" data-skills="SQL Python FastAPI NL-to-SQL Prompt engineering SQLite ETL">
       <span class="work-num">02 / 06</span>
-      <h3><a href="../projects/data-copilot/">Data Copilot</a></h3>
+      <h3><a href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/data-copilot">Data Copilot</a></h3>
       <p>Plain English in, executable SQL out. Schema-aware NL-to-SQL with a read-only, guarded executor over a seeded SQLite database — 60 customers, 30 products, 200 orders. 5 pytest tests passing.</p>
       <ul class="tags"><li>NL-to-SQL</li><li>Python</li><li>SQL</li><li>FastAPI</li></ul>
-      <a class="work-link" href="../projects/data-copilot/">Open project →</a>
+      <a class="work-link" href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/data-copilot">Open project →</a>
+      <button class="btn btn-ghost btn-small demo-toggle" type="button" data-demo-tab="copilot" aria-expanded="false">Try the live demo ↓</button>
+      <button class="btn btn-ghost btn-small detail-toggle" type="button" aria-expanded="false">Details +</button>
+      <div class="work-detail" hidden>
+        <p><strong>How it works:</strong> a rule-based, schema-aware translator turns plain English into SQL; a guarded executor runs SELECT-only queries against a seeded SQLite database (60 customers, 30 products, 200 orders), blocking writes and forcing a LIMIT.</p>
+        <p><strong>Tests:</strong> 5 pytest tests passing · <strong>Verified:</strong> total revenue $153,240.35 · top customer Noah Brown $11,512.40</p>
+        <pre class="console-sql"><code>translate("Top 5 customers by spend")
+→ SELECT c.name, SUM(p.price * o.quantity) ...
+  GROUP BY c.name ORDER BY total_spent DESC LIMIT 5</code></pre>
+      </div>
     </article>
     <article class="work-card" data-skills="scikit-learn PyTorch concepts Python SQL Pandas NumPy Model evaluation FastAPI">
       <span class="work-num">03 / 06</span>
-      <h3><a href="../projects/risk-predictor/">Risk Predictor</a></h3>
-      <p>Portfolio risk prediction with scikit-learn, served by a FastAPI <code>/predict</code> endpoint. Logistic Regression: accuracy 0.7817, F1 0.5911, vs a 0.70 majority-class baseline. 3 pytest tests passing.</p>
+      <h3><a href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/risk-predictor">Risk Predictor</a></h3>
+      <p>Portfolio risk prediction with scikit-learn, served by a FastAPI <code>/predict</code> endpoint. On the current metrics file (3,000 rows): Logistic Regression accuracy 0.795, F1 0.5941; best model (Random Forest) 0.7967 / 0.6039, vs a 0.70 majority-class baseline. 3 pytest tests passing.</p>
       <ul class="tags"><li>scikit-learn</li><li>PyTorch concepts</li><li>FastAPI</li></ul>
-      <a class="work-link" href="../projects/risk-predictor/">Open project →</a>
+      <a class="work-link" href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/risk-predictor">Open project →</a>
+      <button class="btn btn-ghost btn-small demo-toggle" type="button" data-demo-tab="risk" aria-expanded="false">Try the live demo ↓</button>
+      <button class="btn btn-ghost btn-small detail-toggle" type="button" aria-expanded="false">Details +</button>
+      <div class="work-detail" hidden>
+        <p><strong>How it works:</strong> a StandardScaler → LogisticRegression pipeline (with a Random Forest comparison) trained on 3,000 synthetic portfolio rows, served by FastAPI <code>/predict</code> with 7 features: volatility, leverage, liquidity, debt_ratio, returns_1y, market_cap_log, sector.</p>
+        <p><strong>Tests:</strong> 3 pytest tests passing · <strong>Verified (metrics.json):</strong> Logistic Regression accuracy 0.795, F1 0.5941, recall 0.5 · Random Forest (best) 0.7967 / 0.6039 · baseline 0.70</p>
+        <pre class="console-sql"><code>POST /predict {"volatility": 0.22, "leverage": 2.0, ...}
+→ {"high_risk": false, "probability_high_risk": 0.31}</code></pre>
+      </div>
     </article>
     <article class="work-card" data-skills="OpenAI API Python FastAPI Agents Prompt engineering">
       <span class="work-num">04 / 06</span>
-      <h3><a href="../projects/auto-email-agent/">Auto Email Agent</a></h3>
+      <h3><a href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/auto-email-agent">Auto Email Agent</a></h3>
       <p>An agent that drafts outreach, replies and reminders, with intent detection, tone rules (formal / friendly / concise) and PII redaction. 5 pytest tests passing.</p>
       <ul class="tags"><li>Agents</li><li>Python</li><li>FastAPI</li></ul>
-      <a class="work-link" href="../projects/auto-email-agent/">Open project →</a>
+      <a class="work-link" href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/auto-email-agent">Open project →</a>
+      <button class="btn btn-ghost btn-small demo-toggle" type="button" data-demo-tab="email" aria-expanded="false">Try the live demo ↓</button>
+      <button class="btn btn-ghost btn-small detail-toggle" type="button" aria-expanded="false">Details +</button>
+      <div class="work-detail" hidden>
+        <p><strong>How it works:</strong> keyword-based intent classification (outreach / follow-up / reminder / thank-you), then a tone-controlled template draft (formal / friendly / concise), with email and phone numbers redacted before anything is sent.</p>
+        <p><strong>Tests:</strong> 5 pytest tests passing · <strong>Stack:</strong> Python, FastAPI, Docker</p>
+        <pre class="console-sql"><code>draft("following up on the proposal", tone="friendly")
+→ {"intent": "follow-up", "subject": "Follow Up: ...", "body": "Hi ..."}</code></pre>
+      </div>
     </article>
     <article class="work-card" data-skills="RAG Evaluation Python FastAPI Retrieval">
       <span class="work-num">05 / 06</span>
-      <h3><a href="../projects/llm-eval-harness/">LLM Eval Harness</a></h3>
+      <h3><a href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/llm-eval-harness">LLM Eval Harness</a></h3>
       <p>A small, honest harness for measuring LLM answers — faithfulness, relevance, citation coverage and latency — so &ldquo;better&rdquo; is a number. On the real RAG retriever: faithfulness 1.0, citation coverage 1.0. 5 pytest tests passing.</p>
       <ul class="tags"><li>Evaluation</li><li>RAG</li><li>Python</li></ul>
-      <a class="work-link" href="../projects/llm-eval-harness/">Open project →</a>
+      <a class="work-link" href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/llm-eval-harness">Open project →</a>
+      <button class="btn btn-ghost btn-small demo-toggle" type="button" data-demo-tab="eval" aria-expanded="false">Try the live demo ↓</button>
+      <button class="btn btn-ghost btn-small detail-toggle" type="button" aria-expanded="false">Details +</button>
+      <div class="work-detail" hidden>
+        <p><strong>How it works:</strong> a fixed 5-question set is run against the real RAG retriever; each answer is scored for faithfulness, relevance, citation coverage and latency, and the results are written to <code>report.json</code>.</p>
+        <p><strong>Tests:</strong> 5 pytest tests passing · <strong>Verified (report.json, n=5):</strong> faithfulness 1.0, relevance 0.59, citation coverage 1.0, avg latency 1.23 ms, grounded share 1.0</p>
+        <pre class="console-sql"><code>{"summary": {"avg_faithfulness": 1.0, "avg_relevance": 0.59,
+  "avg_citation_coverage": 1.0, "avg_latency_ms": 1.23}}</code></pre>
+      </div>
     </article>
     <article class="work-card" data-skills="Python">
       <span class="work-num">06 / 06</span>
@@ -172,18 +223,144 @@ GROUP BY c.name ORDER BY total_spent DESC LIMIT 5;</code></pre>
     </article>
   </div>
 
+  <!-- Pinned horizontal showcase — scroll down, cards move sideways -->
+  <div class="showcase" id="showcase" aria-label="Project showcase">
+    <div class="showcase-pin">
+      <div class="showcase-head">
+        <p class="section-num">02b — Work showcase</p>
+        <h2>Scroll to move<br>sideways.</h2>
+        <p class="showcase-counter" id="showcaseCounter" aria-live="polite">01 / 06</p>
+        <p class="section-intro">Six projects, one sideways strip. Keep scrolling — each card is a link to the project.</p>
+        <div class="showcase-nav">
+          <button type="button" data-showcase-step="-1" aria-label="Previous project">←</button>
+          <button type="button" data-showcase-step="1" aria-label="Next project">→</button>
+        </div>
+      </div>
+      <div class="showcase-track" id="showcaseTrack">
+        <a class="showcase-card" href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/rag-doc-qa"><span class="showcase-num">01</span><h3>RAG Doc Q&amp;A</h3><p>Grounded answers with citations over 12 docs.</p><span class="showcase-open">Open ↗</span></a>
+        <a class="showcase-card" href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/data-copilot"><span class="showcase-num">02</span><h3>Data Copilot</h3><p>Plain English in, executable SQL out.</p><span class="showcase-open">Open ↗</span></a>
+        <a class="showcase-card" href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/risk-predictor"><span class="showcase-num">03</span><h3>Risk Predictor</h3><p>Scikit-learn risk scoring, served by FastAPI.</p><span class="showcase-open">Open ↗</span></a>
+        <a class="showcase-card" href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/auto-email-agent"><span class="showcase-num">04</span><h3>Auto Email Agent</h3><p>Drafts with intent, tone and PII redaction.</p><span class="showcase-open">Open ↗</span></a>
+        <a class="showcase-card" href="https://github.com/rohithrk37/rohith-portfolio/tree/main/projects/llm-eval-harness"><span class="showcase-num">05</span><h3>LLM Eval Harness</h3><p>Faithfulness, relevance and latency as numbers.</p><span class="showcase-open">Open ↗</span></a>
+        <a class="showcase-card" href="https://github.com/rohithrk37/basic-starter"><span class="showcase-num">06</span><h3>basic-starter</h3><p>A basic Python starter — the first public repo.</p><span class="showcase-open">Open ↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live demos — every project runs in the browser, no backend -->
+  <div class="demo-section" id="demoSection">
+    <h3>Live demos <span class="hint">— click a tab, then play with the real project logic in your browser</span></h3>
+    <p class="section-intro">Each demo replays the actual project code client-side: the same translator rules, the same risk label rule, the same email templates, the same eval report. Numbers come from the seeded database and the verified metrics files.</p>
+    <div class="demo-tabs" role="tablist" aria-label="Project demos">
+      <button class="demo-tab active" type="button" role="tab" aria-selected="true" data-demo-panel="copilot">Data Copilot</button>
+      <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-panel="risk">Risk Predictor</button>
+      <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-panel="email">Auto Email Agent</button>
+      <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-panel="eval">LLM Eval Harness</button>
+      <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-panel="rag">RAG Doc Q&amp;A</button>
+    </div>
+
+    <!-- Data Copilot live demo -->
+    <div class="demo-panel" id="demo-copilot" role="tabpanel">
+      <p class="demo-note">Same rules as <code>projects/data-copilot/translator.py</code>, same seeded data (60 customers · 30 products · 200 orders · seed 42). The executor is SELECT-only — writes are blocked and a LIMIT is always applied, exactly like <code>db.py</code>.</p>
+      <form id="copilotForm">
+        <label for="copilotQuery">Ask in plain English</label>
+        <div class="rag-input-row">
+          <input id="copilotQuery" type="text" autocomplete="off" placeholder="e.g. Top 5 customers by spend" value="Top 5 customers by spend">
+          <button class="btn btn-primary" type="submit">Translate &amp; run</button>
+        </div>
+      </form>
+      <div class="ask-suggestions" role="group" aria-label="Sample questions">
+        <button type="button" data-copilot-q="Top 5 customers by spend">Top 5 customers</button>
+        <button type="button" data-copilot-q="Top 3 products by units sold">Top 3 products</button>
+        <button type="button" data-copilot-q="What is the total revenue?">Total revenue?</button>
+        <button type="button" data-copilot-q="How many orders are there?">How many orders?</button>
+        <button type="button" data-copilot-q="Revenue by category">Revenue by category</button>
+        <button type="button" data-copilot-q="Orders by city">Orders by city</button>
+        <button type="button" data-copilot-q="Customers in Austin">Customers in Austin</button>
+      </div>
+      <div class="copilot-out" id="copilotOut" hidden>
+        <p class="console-status" id="copilotStatus" aria-live="polite"></p>
+        <pre class="console-sql"><code id="copilotSql"></code></pre>
+        <p class="rag-status" id="copilotExpl"></p>
+        <div id="copilotTable"></div>
+      </div>
+    </div>
+
+    <!-- Risk Predictor live demo -->
+    <div class="demo-panel" id="demo-risk" role="tabpanel" hidden>
+      <p class="demo-note">Move the sliders — the score updates live. This replays the <em>label rule</em> from <code>projects/risk-predictor/generate_data.py</code> (seed 42): score = 0.9·volatility + 0.5·leverage/8 + 0.6·debt_ratio − 0.8·liquidity − 0.4·returns_1y. The deployed model is the trained scikit-learn pipeline; this in-browser version is an approximation of its training signal, not the fitted model itself.</p>
+      <div class="risk-grid">
+        <div class="risk-sliders">
+          <label>Volatility <span class="risk-val" id="val-volatility">0.22</span><input id="risk-volatility" type="range" min="0.02" max="0.9" step="0.01" value="0.22"></label>
+          <label>Leverage <span class="risk-val" id="val-leverage">2.00</span><input id="risk-leverage" type="range" min="0.5" max="8" step="0.1" value="2.0"></label>
+          <label>Liquidity <span class="risk-val" id="val-liquidity">0.60</span><input id="risk-liquidity" type="range" min="0.05" max="1" step="0.01" value="0.6"></label>
+          <label>Debt ratio <span class="risk-val" id="val-debt_ratio">0.45</span><input id="risk-debt_ratio" type="range" min="0" max="0.95" step="0.01" value="0.45"></label>
+          <label>Returns (1y) <span class="risk-val" id="val-returns_1y">0.08</span><input id="risk-returns_1y" type="range" min="-1" max="2" step="0.01" value="0.08"></label>
+          <label>Market cap (log) <span class="risk-val" id="val-market_cap_log">10.0</span><input id="risk-market_cap_log" type="range" min="0" max="20" step="0.1" value="10"></label>
+          <label>Sector <select id="risk-sector"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+          <div class="risk-presets" role="group" aria-label="Example portfolios">
+            <button type="button" data-risk-preset="typical">Typical portfolio</button>
+            <button type="button" data-risk-preset="risky">High-risk example</button>
+            <button type="button" data-risk-preset="safe">Low-risk example</button>
+          </div>
+        </div>
+        <div class="risk-result">
+          <div class="gauge"><div class="gauge-fill" id="riskGaugeFill"></div></div>
+          <p class="risk-score"><span id="riskProb">31%</span> probability of high risk</p>
+          <p class="risk-label" id="riskLabel">Low risk</p>
+          <p class="risk-score-detail" id="riskScoreDetail"></p>
+          <p class="risk-metrics">Verified on the trained pipeline (<code>metrics.json</code>, 3,000 rows): Logistic Regression accuracy <strong>0.795</strong>, F1 <strong>0.5941</strong>, recall 0.5 · Random Forest (best) <strong>0.7967 / 0.6039</strong> · majority-class baseline 0.70.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto Email Agent live demo -->
+    <div class="demo-panel" id="demo-email" role="tabpanel" hidden>
+      <p class="demo-note">Same templates as <code>projects/auto-email-agent/agent.py</code>. Intent is auto-detected from your words (outreach / follow-up / reminder / thank-you) — or pick it yourself. Emails and phone numbers in your text are redacted live, before any draft is made.</p>
+      <form id="emailForm">
+        <div class="email-fields">
+          <label>Your message / prompt<textarea id="emailPrompt" rows="3" placeholder="e.g. Following up on the proposal — my email is alex@example.com, call me on 555-123-4567">Following up on the proposal — my email is alex@example.com, call me on 555-123-4567</textarea></label>
+          <label>Intent <select id="emailIntent"><option value="auto" selected>Auto-detect</option><option value="outreach">Outreach</option><option value="follow-up">Follow-up</option><option value="reminder">Reminder</option><option value="thank-you">Thank-you</option></select></label>
+          <label>Tone <span class="tone-group" role="group" aria-label="Tone"><label class="tone-opt"><input type="radio" name="emailTone" value="formal"> Formal</label><label class="tone-opt"><input type="radio" name="emailTone" value="friendly" checked> Friendly</label><label class="tone-opt"><input type="radio" name="emailTone" value="concise"> Concise</label></span></label>
+          <label>Recipient name <input id="emailName" type="text" value="Alex"></label>
+          <label>Topic <input id="emailTopic" type="text" value="the proposal" placeholder="e.g. the proposal"></label>
+        </div>
+        <button class="btn btn-primary" type="submit">Draft email</button>
+        <button class="btn btn-ghost" type="button" id="emailCopy">Copy draft</button>
+      </form>
+      <p class="rag-status" id="emailPii" aria-live="polite"></p>
+      <div class="email-out" id="emailOut" hidden>
+        <p><strong>Intent:</strong> <span id="emailIntentOut"></span> · <strong>Tone:</strong> <span id="emailToneOut"></span></p>
+        <p><strong>Subject:</strong> <span id="emailSubject"></span></p>
+        <pre class="email-body" id="emailBody"></pre>
+      </div>
+    </div>
+
+    <!-- LLM Eval Harness live demo -->
+    <div class="demo-panel" id="demo-eval" role="tabpanel" hidden>
+      <p class="demo-note">The real report from <code>projects/llm-eval-harness/report.json</code> — 5 questions run against the RAG retriever. Click a metric to see what it means, or a case to see its scores.</p>
+      <div class="eval-bars" id="evalBars"></div>
+      <p class="eval-explain" id="evalExplain" aria-live="polite">Click a metric bar above — faithfulness, relevance, citation coverage, or latency — to see what it measures.</p>
+      <table class="console-table eval-table" id="evalTable">
+        <thead><tr><th>Case</th><th>Question</th><th>Faith.</th><th>Relev.</th><th>Citation</th><th>Latency</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="eval-explain" id="evalCaseDetail" aria-live="polite"></p>
+    </div>
+  </div>
+
   <!-- Mini-RAG demo -->
   <div class="rag-box" id="demos">
     <h3>Mini-RAG, live <span class="hint">— no backend, runs in your browser</span></h3>
-    <p class="section-intro">A real (tiny) retrieval pipeline running entirely client-side: TF-IDF over a built-in corpus of the showcase projects&rsquo; docs. It retrieves chunks, then composes a grounded answer <em>only</em> from what it retrieved — with citations. Try: <button class="sample-q" type="button" data-q="Who spent the most in the Data Copilot project?">top customer?</button> <button class="sample-q" type="button" data-q="How accurate is the Risk Predictor?">risk accuracy?</button> <button class="sample-q" type="button" data-q="What does the LLM Eval Harness measure?">eval scores?</button></p>
+    <p class="section-intro">A real (tiny) retrieval pipeline running entirely client-side: TF-IDF over the full 12-document corpus from <code>projects/rag-doc-qa/data/</code>. It retrieves chunks, then composes a grounded answer <em>only</em> from what it retrieved — with citations. Try: <button class="sample-q" type="button" data-q="What is retrieval-augmented generation?">What is RAG?</button> <button class="sample-q" type="button" data-q="How does chunking work in RAG?">How does chunking work?</button> <button class="sample-q" type="button" data-q="How do you evaluate a RAG system?">How to evaluate RAG?</button> <button class="sample-q" type="button" data-q="What is FastAPI used for in ML services?">FastAPI for ML?</button></p>
     <form id="ragForm">
       <label for="ragQuery">Ask about Rohith&rsquo;s projects</label>
       <div class="rag-input-row">
-        <input id="ragQuery" type="text" autocomplete="off" placeholder="e.g. How accurate is the Risk Predictor?" value="How accurate is the Risk Predictor?">
+        <input id="ragQuery" type="text" autocomplete="off" placeholder="e.g. What is retrieval-augmented generation?" value="What is retrieval-augmented generation?">
         <button class="btn btn-primary" type="submit">Retrieve &amp; answer</button>
       </div>
     </form>
-    <div class="rag-status" id="ragStatus" aria-live="polite">Ready. Corpus: 8 documents · TF-IDF retrieval · top-3 chunks.</div>
+    <div class="rag-status" id="ragStatus" aria-live="polite">Ready. Corpus: 12 documents · TF-IDF retrieval · top-3 chunks.</div>
     <div class="rag-results" id="ragResults" hidden>
       <h3>Retrieved chunks</h3>
       <ol id="ragChunks"></ol>
